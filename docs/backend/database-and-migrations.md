@@ -37,6 +37,10 @@ alembic upgrade head
 - Never auto-migrate inside application code at import time. Run migrations as an explicit step (deploy job or container start script) that must succeed before the app starts serving.
 - The explicit step depends on the deployment profile: the lean profile runs migrations as a separate one-off step ([Deployment profiles](../architecture/deployment-profiles.md#lean)), while the container conventions run them in the entrypoint ([FastAPI structure](./fastapi-structure.md#docker)).
 - Migrations must be reversible where practical. Document irreversible ones in the migration docstring.
+- For production with rollback requirements, use **expand / migrate / contract**: first add compatible schema, deploy application versions that tolerate both old and new shapes, backfill safely, and remove old fields only after all deployed and supported clients no longer require them.
+- Check that the previously deployed application version is still compatible after a migration before promising automatic application rollback. Do not assume `alembic downgrade` or restoring a prior backup is safe.
+- Use a serialized one-off migration job (or equivalent explicit single-owner process) to avoid concurrent schema changes from multiple application replicas. Check locks, long transactions, migration duration, and retry behavior.
+- Before risky changes, verify the database backup or point-in-time recovery capability, a restoration rehearsal, and agreed RTO/RPO targets. Restoring an old snapshot can discard appointments, orders, or other new production transactions: authorize data restoration separately from an application rollback. See [release recovery controls](../ci-cd/release-pipeline.md#data-and-migration-safety).
 - Never edit a migration that has been merged; add a new one.
 
 ## Local development

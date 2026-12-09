@@ -20,7 +20,7 @@ Use a pull request (PR) to explain one change, collect verification evidence, an
 | --- | --- |
 | `feat/*`, `fix/*`, `docs/*`, `chore/*`, `refactor/*`, `test/*` | `main` |
 
-Use the owning repository's `main` in both direct and fork mode. There is no separate release-promotion PR.
+Use the owning repository's `main` in both direct and fork mode for **normal changes and forward-ports**. There is no routine release-promotion PR. For an isolated production [hotfix](./hotfixes.md), do not merge the hotfix branch into an advanced `main` before releasing; review the exact hotfix diff independently (or with a short-lived review target based on the deployed production commit), then open a separate `fix/*` forward-port PR into `main` after the hotfix is safe.
 
 ## Title
 

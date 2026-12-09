@@ -10,19 +10,27 @@ Choose the production trigger by delivery needs. All projects use the same [bran
 
 | Project type | After PR checks and review | Production trigger |
 | --- | --- | --- |
-| Frontend / static website | Merge to `main`; hosted preview preferred before merge | Merge to `main` when automatic publishing is configured |
-| Documentation | Merge to `main`; hosted preview preferred before merge | Merge to `main` when automatic publishing is configured |
+| Documentation / low-risk static website | Merge to `main`; hosted preview preferred before merge | Merge to `main` when continuous publishing is chosen |
+| Business-critical frontend | Merge to `main`; preview and validate against a compatible API | Approved `vX.Y.Z` GitHub Release when controlled publishing is chosen |
 | Backend / SaaS | Build the merged commit, deploy to staging, run smoke / integration / E2E checks as applicable | `vX.Y.Z` tag on the tested commit, with release sign-off |
 | Infrastructure | Validate and review the PR plan; review the production plan for the merged commit | Explicit approval of the production plan, then apply |
 | CLI / library | Merge to `main`, verify the release artifact | `vX.Y.Z` tag, then publish |
 
-The static publishing path applies when the repository delegates publishing to its hosting provider, as the [handbook does](../cloud/handbook-deployment.md). If Terraform owns the assets or API image digest, use the reviewed plan/apply path even for frontend content. The existing [deployment profiles](../architecture/deployment-profiles.md) retain that ownership; this standard does not add a competing deployment mechanism.
+Choose **one publishing policy per production target**: continuous-on-merge for low-risk sites or controlled releases for stateful and business-critical applications. The static publishing path applies when the repository delegates publishing to its hosting provider, as the [handbook does](../cloud/handbook-deployment.md). Business-critical frontends can use the same controlled release gate as backends, without introducing a permanent `dev` branch. If Terraform owns the assets or API image digest, use the reviewed plan/apply path even for frontend content. The existing [deployment profiles](../architecture/deployment-profiles.md) retain that ownership; this standard does not add a competing deployment mechanism. See [CI/CD release controls](../ci-cd/release-pipeline.md).
 
 ## Previews and review evidence
 
 Prefer a hosted preview for frontend and documentation changes. Record its URL and tested commit in the PR. If previews are unavailable, build and serve locally, review the changed pages, and record commands, results, and screenshots where useful. Track hosted preview setup as `TBD`; do not claim a preview exists until verified.
 
 For full-stack changes, validate the frontend against a compatible backend in staging or an isolated preview. Keep preview data and credentials separate from production, and do not expose production secrets to untrusted PR code.
+
+## Controlled production release trigger
+
+For a repository that adopts a release gate, **merge to `main` is not production authorization**. Keep CI and staging automatic, but prevent the hosting provider from also deploying the latest `main` to production. Prefer a published, versioned GitHub Release as the approval event; the production workflow can subscribe to `release.published`. Publishing a tag without a GitHub Release should not itself deploy production unless that is the repository's explicitly documented and protected alternative.
+
+The release pipeline must resolve the tag to a fixed source SHA, ensure the release is authorized and not a draft or unapproved pre-release, verify staging evidence for that exact revision/artifact, and use the intended known-good release for rollback. The workflow file for a `release.published` event must exist on the default branch. A tag's name or the event alone is **not sufficient authorization**. [Release pipeline](../ci-cd/release-pipeline.md) provides the requirements; actual workflow and provider settings are configured and verified per repository.
+
+Regular releases use a tested commit already in `main` history, even if `main` has advanced. For an urgent production defect while unreleased changes are present, follow the [isolated hotfix procedure](./hotfixes.md): derive the fix from the deployed production revision, validate the candidate separately, release an approved new patch version, and then forward-port the fix into `main`. Never deploy the latest `main` merely to apply an urgent fix.
 
 ## Artifact promotion
 
@@ -73,13 +81,14 @@ Run formatting checks, validation, and a plan for infrastructure PRs. After merg
 
 Use [Semantic Versioning](https://semver.org/) for versioned releases: breaking public-contract changes increment major, backward-compatible features increment minor, and backward-compatible fixes increment patch. Preserve `!` and `BREAKING CHANGE:` information in the [squash commit](./pull-requests.md) so release notes and version selection reflect the actual change.
 
-- Tag only a verified commit reachable from `main`; confirm the version and target commit before creating a release tag.
-- Never move or delete a published version tag. Correct it with a new version.
+- For a **regular release**, tag a verified commit reachable from `main`; it need not be the latest tip. For an **isolated hotfix**, an approved patch tag can instead reference a verified hotfix commit based on the deployed production version, even before it is forward-ported to `main`; see [ADR-010](../adr/adr-010-controlled-releases-and-hotfixes.md).
+- Verify source SHA, release type, checks, and human sign-off before production deployment. A published GitHub Release is the trigger, not evidence of successful validation by itself.
+- Never move or delete a published version tag; protect release tag patterns where available and detect unexpected tag movement. Correct it with a new version.
 - Use tags for backend, SaaS, CLI, and library releases. Routine documentation and portfolio deployments do not need a tag.
 - Document whether a tag triggers deployment or publication in each repository. These paths are standards to implement, not a claim that every project's pipeline already exists.
 
 ## Rollback and urgent fixes
 
-Restore the previous verified deployment or immutable artifact when production is unhealthy. Check database and configuration compatibility first; an application rollback does not undo a schema migration. Use a forward repair when rollback would be unsafe. Infrastructure rollback requires a new reviewed plan and approved apply.
+Restore the previous **compatible** verified deployment or immutable artifact when production is unhealthy. First check database schema, configuration, and client/API compatibility; an application rollback does not undo schema migrations. Do not restore a database backup as a routine application rollback because new transactions could be lost. If restoring the old app would be unsafe, fix forward. Production rollback and regular deployment must use the **same per-service lock** to prevent races. Infrastructure rollback requires a new reviewed plan and approved apply.
 
-Correct or revert the source through a `fix/*` PR into `main` so later deployments do not reintroduce the problem. Urgent fixes use the same checks and the project's normal release gate. Do not bypass reviews, move release tags, or introduce a permanent hotfix branch.
+An urgent production fix should follow the [isolated hotfix procedure](./hotfixes.md) when `main` contains unreleased work. Release only the corrected production baseline, then forward-port the hotfix through a reviewed `fix/*` PR into `main` so future versions cannot reintroduce the bug. Preserve the regression test, release identity, rollback decision, and incident record. Never bypass validation, rewrite release tags, or maintain a permanent hotfix branch. For operational checks, backups, telemetry and recovery objectives see [release and recovery controls](../ci-cd/release-pipeline.md).
