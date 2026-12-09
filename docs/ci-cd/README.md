@@ -10,6 +10,12 @@ Principles already decided:
 - `make ci` locally runs what CI runs.
 - Required checks gate merges to `main` (see [branch protection](../git/branch-protection.md)).
 - Environments and immutable artifacts control [project-specific release paths](../git/releases.md); there is no permanent integration branch or release-promotion PR.
+- Controlled production release workflows must verify the approved exact revision, serialize deployments and rollbacks, and support [isolated hotfixes](../git/hotfixes.md).
+- A provider's automatic publication on `main` is an intentional project policy, not a universal default for production applications.
+
+## Release and recovery standard
+
+Follow [CI/CD release and recovery controls](./release-pipeline.md) when establishing or reviewing a project's delivery system. It covers pull-request checks, staging, GitHub Release triggers, artifact identity, deployment locks, credentials, backups, rollback, incident recovery, and hosted-protection limitations. Use the [Git release standard](../git/releases.md) to choose a continuous or controlled path, and [production hotfixes](../git/hotfixes.md) when `main` contains unreleased changes. These are standards to implement **per repository**, not verified claims about existing deployment settings.
 
 ## Handbook pipeline
 
