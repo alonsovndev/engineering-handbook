@@ -16,7 +16,7 @@ const handbookSections = [
     title: "Backend",
     description:
       "Build services with clear contracts, predictable data, and useful logs.",
-    topics: "Python · FastAPI · PostgreSQL",
+    topics: "Python · Java · PostgreSQL",
     route: "backend",
     icon: "M4 4h16v6H4z M4 14h16v6H4z M7 7h.01 M7 17h.01 M15 7h2 M15 17h2",
   },
@@ -44,12 +44,19 @@ const handbookSections = [
     icon: "M8 6v12 M16 6v3a4 4 0 0 1-4 4H8 M8 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M8 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M16 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
   },
   {
-    title: "AI development",
+    title: "AI-assisted development",
     description:
       "Give agents the right context. Keep human judgment in the loop.",
     topics: "AGENTS.md · Workflow · Review",
     route: "ai-development",
     icon: "M5 6h14v14H5z M9 11h.01 M15 11h.01 M9 16h6 M12 3v3 M2 11h3 M19 11h3",
+  },
+  {
+    title: "Case studies",
+    description: "Explore the trade-offs and evidence behind public projects.",
+    topics: "Architecture · Implementation · Lessons",
+    route: "case-studies",
+    icon: "M4 3h12l4 4v14H4z M16 3v5h4 M8 12h8 M8 16h8",
   },
 ];
 

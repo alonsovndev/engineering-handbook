@@ -65,6 +65,8 @@ See [shared library standards](./shared-libraries.md) for adoption, compatibilit
 
 Its documented infrastructure uses a single EC2 host and Cloudflare rather than the shared Terraform deployment profiles. Treat this as a project-specific implementation, not proof that those profiles have been deployed.
 
+See [case studies](../case-studies/README.md) for source-grounded examples and limitations.
+
 ## Maintain this catalog
 
 Update this page when a listed project changes its purpose or adoption status. Keep release-specific details in the linked repositories rather than duplicating them here. Only include public projects and information intended for publication.
