@@ -41,4 +41,4 @@ On PowerShell use `./mvnw.cmd`. Keep the common make install, dev, lint, format,
 - Use BigDecimal with explicit rounding for money and java.time types for timestamps; use Instant for event time.
 - Preserve exception causes; avoid swallowing failures, unnecessary code generation and dependencies.
 
-See [Spring Boot structure](./spring-boot-structure.md), [Java persistence](./java-persistence.md), [Java testing](../testing/java-testing.md) and proposed [ADR-013](../adr/adr-013-java-backend-baseline.md).
+See [Spring Boot structure](./spring-boot-structure.md), [Java persistence](./java-persistence.md), [Java testing](../testing/java-testing.md) and [ADR-013](../adr/adr-013-java-backend-baseline.md).

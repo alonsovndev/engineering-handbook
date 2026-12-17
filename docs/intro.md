@@ -34,7 +34,8 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [CI/CD](./ci-cd/README.md) | Reusable workflows, production release controls, and rollback | Draft |
 | [Cloud](./cloud/README.md) | AWS and Cloudflare | Planned |
 | [Security](./security/README.md) | Identity, API security, secrets, infrastructure, supply chain and security review | Accepted baseline |
-| [Observability](./observability/README.md) | Sentry, Datadog, telemetry, health, service objectives, recovery and incidents | Draft |
+| [Observability](./observability/README.md) | Sentry, Datadog, telemetry, health, service objectives, recovery and incidents | Accepted baseline |
+| [Data engineering](./data-engineering/README.md) | Ingestion, contracts, modeling, DataOps, governance and warehouse migration | Draft |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
 
