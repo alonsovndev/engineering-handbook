@@ -43,3 +43,7 @@ Map probes to platform behavior deliberately: a health failure may cause routing
 Verify signals using safe test traffic, known failures and deployment identity. Treat missing telemetry as unknown, not healthy. Use [Sentry or Datadog](./monitoring-platforms.md) according to the selected profile.
 
 For model-specific usage, quality and cost controls, see [LLMOps and cost](../generative-ai/llmops-and-cost.md).
+
+## Worker readiness
+
+A responding control process does not prove that its background worker is alive. Readiness must account for worker availability, admission state, maintenance and unresolved recovery. Expose safe build identity and queue signals to authorized operators. Unexpected worker exit should stop new admission and trigger diagnosis; process restarts must not silently replay externally visible actions.

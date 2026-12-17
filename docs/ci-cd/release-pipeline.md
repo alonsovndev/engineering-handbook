@@ -117,3 +117,15 @@ Monitor both availability and critical **user journeys**. Health endpoint succes
 - **Terraform:** If Terraform owns the deployed resource or image digest, use a reviewed plan and approved apply; do not add a competing imperative publisher.
 
 Authoritative references: [GitHub release events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [Railway autodeploy](https://docs.railway.com/deployments/github-autodeploys).
+
+## Pull-based delivery for private infrastructure
+
+For low-risk self-hosted services, a trusted local controller can poll approved immutable revisions using a narrowly scoped read-only identity, without an inbound deployment endpoint. Preserve the target's existing approval policy; passing main CI is not production release approval where explicit promotion is required.
+
+- Verify the exact candidate, validation evidence, provenance and allowed ancestry; recheck eligibility before activation.
+- Serialize administrative changes, deployment and rollback. Reserve an idle worker or drain traffic, and persist a pending recovery record before switching.
+- Retain a compatible prior release; verify running build identity, readiness and required companion configuration before reopening admission. Restore and reverify every affected component on rollback.
+- Keep privileged controllers, service definitions and incompatible data migrations outside unattended application upgrades.
+- Verify real upgrades, polling, busy deferral and rollback in representative environments; record fixture-only coverage and residual risk.
+
+See [secure self-hosted coding agents](../case-studies/secure-self-hosted-ai-agents.md).

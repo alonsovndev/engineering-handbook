@@ -46,3 +46,7 @@ Follow [logging rules](../backend/logging.md). Record important authentication, 
 The shared enterprise Terraform profile is documented as offline-validated only and currently describes RDS master credentials for application access. A distinct runtime role and migration identity are required by the accepted baseline before declaring it production-ready. This is a follow-up implementation and verification task in the infrastructure repository, not a change made by this handbook PR.
 
 For cloud-specific identity, network and secret rotation controls, see [cloud security and networking](../cloud/cloud-security-networking.md).
+
+## Service identity separation
+
+Separate conversational intake, trusted authorization, isolated execution, external publication and deployment identities when responsibilities differ. A publisher must not execute untrusted generated code; deployment-read credentials must be distinct from write credentials. Prefer a service manager establishing an unprivileged identity directly over broad privilege grants or ad hoc identity-switching workarounds. Validate the actual execution context while retaining hardening. Transfer bounded validated artifacts, not credentials or arbitrary executable scripts.

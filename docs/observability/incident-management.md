@@ -51,3 +51,7 @@ Use a blameless review focusing on contributing conditions and system improvemen
 - [ ] Runbooks, safe rollback path and escalation contacts available.
 
 Mark non-applicable items with reasons and unverified controls as gaps. This checklist does not establish continuous support or production readiness on its own.
+
+## Preserve evidence and reproduce safely
+
+Preserve sanitized failure evidence before cleanup or retries. Compare actual runtime revision and state with the expected build, and use narrow reproduction probes in the real service context. Restore availability safely before changing unrelated infrastructure. Separate observations, hypotheses and unresolved causes. Do not declare rollback complete merely because an older artifact is active; verify all affected components and admission.

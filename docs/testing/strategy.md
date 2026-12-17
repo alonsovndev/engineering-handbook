@@ -33,3 +33,7 @@ Reproduce a bug with a failing test first when feasible, then fix it. The test s
 - Never disable lint, type checks, hooks, or coverage gates to get green output.
 - Quarantine a flaky test only with a written reason and a follow-up, not as a default fix.
 - Do not claim a check passed unless it was run.
+
+## Execution-context tests
+
+Exercise deployment and process adapters under the actual service identity, working directory, environment, filesystem permissions, platform hardening and network policy. Interactive success or a simplified probe does not prove service-level compatibility. Use disposable destinations and synthetic inputs; never relax privileges merely to pass a test. Exercise busy deferral, interrupted activation, rollback and failed restoration in isolated environments. Distinguish mocked boundaries, fixture results and live acceptance.

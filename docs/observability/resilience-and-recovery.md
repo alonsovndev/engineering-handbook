@@ -34,3 +34,7 @@ Use the established [release and rollback controls](../ci-cd/release-pipeline.md
 Single-host or lean architectures may be appropriate for low-risk workloads with explicitly accepted downtime and data-loss exposure. Add redundancy, multi-zone deployment or managed recovery only where objectives justify operational complexity and cost.
 
 For messaging and remote-service failure patterns, see [distributed resilience](../distributed-systems/distributed-resilience.md).
+
+## Separate transport retries from task replay
+
+Classify transient read-only lookup failures conservatively and bound retries by an overall deadline; do not retry authorization failures or malformed responses. For task replay, persist lineage, deduplicate requests, revalidate authorization and reconcile uncertain external effects before creating replacement work. Queued cancellation is not running cancellation. If rollback cannot restore every required component, retain a recovery record and keep admission closed until verified administrator recovery.
