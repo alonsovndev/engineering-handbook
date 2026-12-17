@@ -3,7 +3,7 @@
 ## Compiler
 
 - Enable `strict` in `tsconfig.json`. Do not weaken it to unblock one file.
-- Configure path aliases (`@/features`, `@/shared`) identically in `tsconfig.json` (`paths`) and `vite.config.ts` (`resolve.alias`).
+- Configure path aliases consistently in TypeScript and the framework/test resolver. For Vite, align tsconfig paths and resolve.alias; Astro and Next.js follow their supported resolution mechanisms.
 
 ## Types
 

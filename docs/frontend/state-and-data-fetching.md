@@ -25,3 +25,7 @@ TanStack Query is the default. If a repository already uses Redux Toolkit, keep 
 - Every query surface renders loading, empty, and error states. Reuse shared `LoadingState`, `EmptyState`, and `ErrorBoundary` components.
 - Surface mutation results through antd `App.useApp()` notifications.
 - Map HTTP errors to user-facing messages in one place per feature, not in each component.
+
+## Framework-specific rendering
+
+For Astro islands, keep local state scoped to interactive components. For Next.js, distinguish server-rendered data and cache behavior from client-managed query state; see [Next.js standards](./nextjs-standards.md). Do not introduce a global query client for a static page without a need.
