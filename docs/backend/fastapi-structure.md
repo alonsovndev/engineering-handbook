@@ -71,7 +71,7 @@ Enforce this with an architecture test that parses imports (see [backend testing
 - Never return ORM models from routes. Return Pydantic response schemas.
 - Repositories are plain `ABC` ports with explicit methods, no generic `BaseRepository`.
 - Call shared validators directly. Do not add pass-through wrapper methods.
-- Provide `/health` on every service. Disable Swagger and ReDoc outside local and Docker environments.
+- Provide `/health` on every service and `/health/ready` when readiness must be evaluated. Follow [telemetry and health guidance](../observability/telemetry-and-health.md) for probe semantics and [monitoring platform selection](../observability/monitoring-platforms.md) for instrumentation. Disable Swagger and ReDoc outside local and Docker environments.
 
 ## Batch and cron jobs
 

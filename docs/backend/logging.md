@@ -27,4 +27,4 @@ Logs are structured, correlated, and free of sensitive data.
 
 ## Related
 
-Error tracking (Sentry), tracing, and metrics are in [Observability](../observability/README.md).
+See [Observability and reliability](../observability/README.md) for signal correlation, health and alerting, and [monitoring platform selection](../observability/monitoring-platforms.md) for Sentry and Datadog.

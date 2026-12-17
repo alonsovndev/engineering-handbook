@@ -96,7 +96,7 @@ Before the production deployment: confirm a verified source and artifact, comple
 5. Record incident timeline, impact, changes, recovery time, remediation, and a regression test.
 6. For corrupt or lost data, use the independently rehearsed restoration procedure with an approved RPO/data-loss assessment; do not overwrite newer production data without authorization.
 
-Monitor both availability and critical **user journeys**. Health endpoint success alone does not prove that a booking, purchase, login, or payment flow works.
+Monitor both availability and critical **user journeys**. Health endpoint success alone does not prove that a booking, purchase, login, or payment flow works. See [observability and reliability](../observability/README.md) for platform selection, alerting, incident management and recovery evidence.
 
 ## Rollout checklist for a new repository
 

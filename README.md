@@ -29,7 +29,7 @@ docs/
 ├── ci-cd/
 ├── cloud/
 ├── security/
-├── observability/    # planned
+├── observability/
 ├── ai-development/
 ├── ecosystem/
 └── adr/

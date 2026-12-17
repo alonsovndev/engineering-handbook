@@ -54,11 +54,11 @@ flowchart LR
   ecs --> rds[(RDS PostgreSQL)]
 ```
 
-Optional: SQS, EventBridge, S3, Secrets Manager, CloudWatch, OpenTelemetry. Authenticate CI to AWS with GitHub OIDC, not long-lived access keys.
+Optional: SQS, EventBridge, S3, Secrets Manager, CloudWatch, OpenTelemetry. Prefer Datadog when integrated monitoring of complex enterprise services and infrastructure is justified; see [monitoring platform selection](../observability/monitoring-platforms.md). Authenticate CI to AWS with GitHub OIDC, not long-lived access keys.
 
 - ECS injects the RDS-managed credentials secret into the container, and the connection requires SSL.
 - Point the load balancer health check at the liveness endpoint (`/health`), not readiness, so a database outage does not recycle tasks.
-- The current offline-validated reference initially connects with RDS master credentials. This is a known production-readiness gap: the [proposed security baseline](../security/secrets-and-infrastructure.md) calls for separate least-privilege runtime and migration identities. Implement and verify those roles before declaring the profile production-ready.
+- The current offline-validated reference initially connects with RDS master credentials. This is a known production-readiness gap: the [security baseline](../security/secrets-and-infrastructure.md) calls for separate least-privilege runtime and migration identities. Implement and verify those roles before declaring the profile production-ready.
 
 ## Release path (static, lean, enterprise)
 

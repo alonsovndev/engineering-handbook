@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Security
 
-**Status:** Draft baseline; adoption proposed in [ADR-011](../adr/adr-011-security-baseline.md). Implementation and verification are project-specific.
+**Status:** Baseline accepted in [ADR-011](../adr/adr-011-security-baseline.md). Implementation and verification are project-specific.
 
 Security is an engineering responsibility from design through operation, not a final scan. Apply controls according to the application's exposure, data sensitivity and business impact. The existing minimum rules remain in force: no committed secrets, explicit authentication on non-public routes, validated input and security review of relevant changes.
 

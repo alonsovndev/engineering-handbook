@@ -36,7 +36,7 @@ Tell an agent what is specific to this repository and where the detailed rules l
 - Do not delete, skip, or weaken tests, or disable lint, type checks, hooks, or coverage gates.
 - Do not claim a check passed unless it was run.
 
-See the draft [supply-chain guidance](../security/supply-chain.md#ai-tools-and-third-party-skills) for third-party skills, MCP servers and agent permissions.
+See the [supply-chain guidance](../security/supply-chain.md#ai-tools-and-third-party-skills) for third-party skills, MCP servers and agent permissions.
 
 ## Generated and custom blocks
 

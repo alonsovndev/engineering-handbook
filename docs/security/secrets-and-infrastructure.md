@@ -41,4 +41,4 @@ Follow [logging rules](../backend/logging.md). Record important authentication, 
 
 ## Existing profile gap
 
-The shared enterprise Terraform profile is documented as offline-validated only and currently describes RDS master credentials for application access. A distinct runtime role and migration identity are required by the proposed baseline before declaring it production-ready. This is a follow-up implementation and verification task in the infrastructure repository, not a change made by this handbook PR.
+The shared enterprise Terraform profile is documented as offline-validated only and currently describes RDS master credentials for application access. A distinct runtime role and migration identity are required by the accepted baseline before declaring it production-ready. This is a follow-up implementation and verification task in the infrastructure repository, not a change made by this handbook PR.
