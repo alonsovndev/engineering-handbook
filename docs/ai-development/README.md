@@ -1,6 +1,6 @@
 # AI development
 
-AI tools (Claude, Codex, OpenCode) are part of the normal engineering lifecycle. The handbook defines the context they need and the bar their work must clear.
+AI tools (Claude, Codex, OpenCode) are part of the normal engineering lifecycle. The handbook defines the context they need and the bar their work must clear. See the [engineering ecosystem](../ecosystem/README.md) for how optional tooling fits alongside project templates and delivery workflows.
 
 | Page | Covers |
 | --- | --- |

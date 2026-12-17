@@ -323,3 +323,12 @@
     transform: none !important;
   }
 }
+
+.ecosystem {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.ecosystem .profileApplications {
+  margin-top: 0.75rem;
+}

@@ -4,6 +4,8 @@ A personal engineering reference built on practical experience and lessons learn
 
 The approach used here: one engineering platform, multiple deployment profiles (static, lean, enterprise).
 
+Created by [Alonso Villanueva](https://alonsovndev.com), Senior Software Engineer and Team Lead. Explore the [engineering ecosystem](docs/ecosystem/README.md), [repository catalog](docs/ecosystem/repositories.md), and [author profile](docs/ecosystem/about.md).
+
 ## Run locally
 
 Use Node 22 to match CI and Cloudflare builds.
@@ -29,6 +31,7 @@ docs/
 ├── security/         # planned
 ├── observability/    # planned
 ├── ai-development/
+├── ecosystem/
 └── adr/
 ```
 

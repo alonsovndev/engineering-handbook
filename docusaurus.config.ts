@@ -77,6 +77,16 @@ const config: Config = {
           label: "Documentation",
         },
         {
+          to: "/docs/ecosystem/",
+          label: "Ecosystem",
+          position: "left",
+        },
+        {
+          to: "/docs/ecosystem/about/",
+          label: "About",
+          position: "left",
+        },
+        {
           href: "https://github.com/alonsovndev/engineering-handbook",
           label: "GitHub",
           position: "right",
@@ -93,11 +103,31 @@ const config: Config = {
               label: "Introduction",
               to: "/docs/intro",
             },
+            {
+              label: "Engineering ecosystem",
+              to: "/docs/ecosystem/",
+            },
+            {
+              label: "Repository catalog",
+              to: "/docs/ecosystem/repositories/",
+            },
           ],
         },
         {
-          title: "More",
+          title: "Connect",
           items: [
+            {
+              label: "About the author",
+              to: "/docs/ecosystem/about/",
+            },
+            {
+              label: "Portfolio",
+              href: "https://alonsovndev.com",
+            },
+            {
+              label: "LinkedIn",
+              href: "https://linkedin.com/in/alonso-villanueva-naranjo-739341144",
+            },
             {
               label: "GitHub",
               href: "https://github.com/alonsovndev/engineering-handbook",
