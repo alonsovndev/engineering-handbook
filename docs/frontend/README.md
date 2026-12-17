@@ -19,3 +19,5 @@ Do not default to Next.js when the project needs no SSR, server components, or N
 | [Next.js standards](./nextjs-standards.md) | App Router, rendering, data, security, deployment |
 
 These guides elaborate the existing framework choices; adopt them according to project requirements.
+
+For native mobile applications, see [mobile engineering](../mobile-engineering/README.md); web UI library and browser testing choices do not automatically apply.

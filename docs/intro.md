@@ -38,6 +38,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Data engineering](./data-engineering/README.md) | Ingestion, contracts, modeling, DataOps, governance and warehouse migration | Draft |
 | [Distributed systems](./distributed-systems/README.md) | Messaging, service boundaries, consistency, resilience and operations | Draft |
 | [Generative AI engineering](./generative-ai/README.md) | LLM applications, RAG, agents, MCP, evaluation, security and LLMOps | Draft |
+| [Mobile engineering](./mobile-engineering/README.md) | React Native, Expo, offline storage, synchronization, security and distribution | Draft |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
 

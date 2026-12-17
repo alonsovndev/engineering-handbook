@@ -9,3 +9,5 @@ Tests verify behavior that callers rely on, through stable seams, using the chea
 | [Java testing](./java-testing.md) | JUnit, ArchUnit, JaCoCo and PostgreSQL |
 | [Frontend testing](./frontend-testing.md) | Vitest, Testing Library, MSW, Playwright |
 | [Coverage gate](./coverage-gate.md) | The 80% enforced threshold |
+
+For native device testing and offline synchronization, see [mobile testing and performance](../mobile-engineering/testing-and-performance.md).

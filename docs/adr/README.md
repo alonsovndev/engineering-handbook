@@ -22,6 +22,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-014](./adr-014-data-engineering-baseline.md) | Contract-driven data engineering baseline | Proposed |
 | [ADR-015](./adr-015-distributed-systems-baseline.md) | Recoverable distributed communication | Proposed |
 | [ADR-016](./adr-016-generative-ai-baseline.md) | Evaluation-driven generative AI engineering | Proposed |
+| [ADR-017](./adr-017-mobile-engineering-baseline.md) | React Native and Expo mobile baseline | Proposed |
 
 ## Process
 
