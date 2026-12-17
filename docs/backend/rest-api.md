@@ -39,7 +39,7 @@ Return one error shape from every endpoint. The proposed shape is RFC 9457 probl
 ## Idempotency
 
 - `GET`, `PUT`, and `DELETE` are idempotent by definition; keep them so.
-- For `POST` operations that clients may retry (payments, imports), accept an idempotency key.
+- For `POST` operations that clients may retry (payments, imports), accept an idempotency key. See [delivery and consistency](../distributed-systems/delivery-and-consistency.md) for durable deduplication and uncertain remote outcomes.
 
 ## Security
 

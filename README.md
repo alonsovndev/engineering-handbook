@@ -31,6 +31,7 @@ docs/
 ├── security/
 ├── observability/
 ├── data-engineering/
+├── distributed-systems/
 ├── ai-development/
 ├── ecosystem/
 └── adr/
