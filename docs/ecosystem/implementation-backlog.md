@@ -16,7 +16,7 @@ The handbook defines standards; repository implementations adopt them progressiv
 | github-workflows | Verify approved release revision and isolated hotfix support; ensure main-only triggers and exact-artifact evidence | High |
 | terraform-modules | Implement least-privilege runtime and migration identities; validate shared profiles in a real account before claiming readiness | High |
 | Open Projects Hub | Verify Sentry event/alert delivery and recovery requirements; documented single-host deployment has no database backups | High |
-| template-react-native | Establish mobile starter and documentation after mobile standards are defined | Medium |
+| template-react-native | Implement and verify a working React Native/Expo starter against the [mobile baseline](../mobile-engineering/README.md) after approval; include quality gates, offline storage example and device-build evidence | Medium |
 
 ## Adoption process
 

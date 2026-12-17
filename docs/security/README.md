@@ -31,3 +31,5 @@ A control that does not apply should be marked not applicable with a reason. A m
 ## External references
 
 Use [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) for verifiable requirements, the [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [API Security Top 10](https://owasp.org/www-project-api-security/) for risk awareness, and the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) for implementation detail. Record the version and scope if a project adopts a formal verification target.
+
+For native device storage, authentication, permissions and privacy, see [mobile security and privacy](../mobile-engineering/security-and-privacy.md).
