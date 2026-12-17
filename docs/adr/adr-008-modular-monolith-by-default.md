@@ -1,6 +1,7 @@
 # ADR-008: Modular monolith by default
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-10-21
 
 ## Context
@@ -10,6 +11,8 @@ The handbook organizes backend code by feature ([Clean Architecture](../architec
 ## Decision
 
 Build each backend as one deployable application organized into features with clear boundaries (a modular monolith). Split a feature into a separate service only when a concrete reason with evidence applies: differing scaling needs shown by measured load or cost, a runtime requirement the main runtime cannot meet, teams blocked on each other's releases, a failure-isolation requirement, or a written compliance requirement. Record each split in the project's own ADR with that evidence.
+
+Within a modular monolith, each feature owns writes to its tables. Use public application interfaces across features; allow documented read-only joins or projections when justified without bypassing authorization or ownership. Preserve local transactions for shared invariants.
 
 The reasoning and the full list are in [Monolith or services](../architecture/monolith-or-services.md).
 

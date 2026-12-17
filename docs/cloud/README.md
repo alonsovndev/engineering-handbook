@@ -1,6 +1,6 @@
 # Cloud and platform engineering
 
-Use the smallest infrastructure that meets the workload's security, reliability, performance and budget requirements. Prefer managed capabilities when they reduce total operational burden. The proposed [ADR-018](../adr/adr-018-cloud-platform-baseline.md) extends the existing [deployment profiles](../architecture/deployment-profiles.md); it does not replace their architecture or publishing ownership.
+Use the smallest infrastructure that meets the workload's security, reliability, performance and budget requirements. Prefer managed capabilities when they reduce total operational burden. The accepted [ADR-018](../adr/adr-018-cloud-platform-baseline.md) extends the existing [deployment profiles](../architecture/deployment-profiles.md); it does not replace their architecture or publishing ownership.
 
 | Guide | Covers |
 | --- | --- |

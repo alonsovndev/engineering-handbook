@@ -28,7 +28,7 @@ sidebar_position: 4
 
 ## Errors
 
-Return one error shape from every endpoint. The proposed shape is RFC 9457 problem details ([ADR-009](../adr/adr-009-problem-details-for-error-responses.md), Proposed). TBD: confirm the exact schema in template-fastapi before the ADR is accepted. The boundary between 400 and 422 is also TBD. How errors move through the layers: [Error handling](./error-handling.md).
+Use RFC 9457 problem details for application-generated HTTP API errors as specified in accepted [ADR-009](../adr/adr-009-problem-details-for-error-responses.md). Health probes may retain operational bodies; edge-generated responses are outside the application guarantee. Use 400 for malformed syntax, 422 for well-formed input failing validation, and 409 for current-state conflicts. See [Error handling](./error-handling.md).
 
 ## Pagination and filtering
 

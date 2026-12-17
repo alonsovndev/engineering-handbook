@@ -1,6 +1,7 @@
 # ADR-015: Recoverable distributed communication
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-12-17
 
 ## Context
@@ -11,7 +12,7 @@ Remote service calls and asynchronous messaging introduce partial failures, unce
 
 Adopt the [distributed systems baseline](../distributed-systems/README.md) when remote boundaries or asynchronous delivery are justified. Keep local ownership and transactions explicit; prefer at-least-once messaging with idempotent effects for durable work. Use a transactional outbox/inbox or an equivalent verified recovery protocol for database/message consistency, and sagas only for justified cross-service workflows. Define contracts, ordering, retry limits, observability and replay before deployment.
 
-No universal broker, service mesh or event-sourcing architecture is selected. Existing ADR-008 remains a separate proposed architecture decision.
+No universal broker, service mesh or event-sourcing architecture is selected. Existing ADR-008 governs the modular-monolith default.
 
 ## Consequences
 

@@ -1,6 +1,7 @@
 # ADR-018: Evidence-driven cloud and platform engineering
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-12-17
 
 ## Context

@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Technical leadership makes a team more capable of delivering valuable, maintainable software. The goal is shared ownership and sound decisions, not making one senior engineer the approval bottleneck.
 
-These guides are a proposed operating baseline ([ADR-019](../adr/adr-019-technical-leadership-baseline.md)), not an employer policy or a mandatory management framework. Adapt them to team size, authority and product risk.
+These guides are an accepted operating baseline ([ADR-019](../adr/adr-019-technical-leadership-baseline.md)), not an employer policy or a mandatory management framework. Adapt them to team size, authority and product risk.
 
 | Guide | Covers |
 | --- | --- |

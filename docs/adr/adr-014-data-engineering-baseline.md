@@ -1,6 +1,7 @@
 # ADR-014: Contract-driven data engineering baseline
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-12-17
 
 ## Context

@@ -1,6 +1,7 @@
 # ADR-009: Problem details for error responses
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-10-22
 
 ## Context
@@ -9,23 +10,21 @@
 
 ## Decision
 
-Return every error response, including errors raised by the framework (unknown route, method not allowed, validation failure), as an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem details object with the media type `application/problem+json`.
+Return application-generated HTTP API errors, including framework-generated errors, as [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem details with media type `application/problem+json`. Health probes may retain their documented operational status bodies, including readiness 503. Responses generated before the application (for example by an edge proxy) are outside this guarantee; document them and normalize where feasible.
 
-- The RFC makes every member optional. The handbook requires `type`, `title`, and `status`, and `status` equals the HTTP status code.
-- `type` is a stable identifier for the kind of error. Clients branch on `type` and `status`, never on the text of `title` or `detail`.
-- `detail` is optional. It explains this occurrence to the client and never contains stack traces, SQL, file paths, or exception messages from libraries.
-- `requestId` is an extension member that carries the request ID from [Logging](../backend/logging.md), so a client report can be matched to log lines.
-- Validation failures add an `errors` extension member listing the offending fields.
+- Require `type`, `title`, `status` and `requestId`. Status matches the HTTP status; requestId correlates with logs.
+- Use stable absolute HTTPS type URIs under a service-controlled namespace, such as `https://example.com/problems/order-already-confirmed`, with meaning, status and extensions documented in the API contract. Prefer resolvable documentation. Do not include tenant or record IDs in type URIs.
+- Use `about:blank` and the standard HTTP reason phrase for generic status-only errors. Use specific types for machine-distinguishable conditions. Clients branch on type and status, never title or detail text.
+- Optional `detail` contains client-safe text, not raw exception messages, rejected values, credentials, SQL or internal paths. Omit `instance` by default; if needed, use a non-sensitive occurrence URI reference, not a raw URL containing query values.
+- Field-validation problems include an `errors` array with `location` (body, query, path, header or cookie), `path` (array of wire field names and zero-based indexes; empty for whole-input errors), `code` (stable application-defined identifier), and `message` (safe text). Never serialize raw framework error objects. Non-field business invariants may use a specific problem type without a field list.
+- Use 400 for malformed syntax including invalid JSON, 422 for well-formed input failing schema or business validation, 409 for current-state conflicts. Preserve protocol-specific statuses and required headers such as Allow, WWW-Authenticate and Retry-After.
+- Centralize translation at the HTTP boundary, preserve correlation for unexpected errors, and document the schema in OpenAPI.
 
-How the layers produce these responses is in [Error handling](../backend/error-handling.md).
+See [Error handling](../backend/error-handling.md). Coordinate or version breaking changes for existing clients.
 
-Left open until this ADR is accepted:
+## Adoption evidence
 
-- The format of `type` values, and whether they resolve to documentation.
-- The `type` of errors the framework generates, such as an unknown route. The RFC default is `about:blank` with the HTTP status phrase as `title`.
-- The shape of each item in `errors`.
-- Whether to send `instance`, and whether it is the request path or an occurrence ID.
-- Confirmation against `template-fastapi`, which [REST API](../backend/rest-api.md#errors) names as the place to confirm the schema.
+The [Java template](https://github.com/alonsovndev/template-api-java/blob/main/docs/adr/adr-004-problem-details-errors.md) accepts RFC 9457 and preserves probe bodies, but complete request-ID, validation-extension and status mapping alignment remains to be verified. The [Python template](https://github.com/alonsovndev/template-api-python) has not established the contract, and [Open Projects Hub](https://github.com/alonsovndev/open-projects-hub-api/blob/main/src/app/shared/presentation/exception_handlers.py) uses legacy detail/code responses. Track adoption separately; this decision does not certify implementation.
 
 ## Consequences
 

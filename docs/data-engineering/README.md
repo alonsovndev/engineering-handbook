@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Reliable data platforms deliver trustworthy, timely, governed data to consumers. Apply the same engineering discipline to pipelines as to application services: explicit contracts, tests, versioned releases, observable behavior and recoverable failures.
 
-This is a proposed baseline ([ADR-014](../adr/adr-014-data-engineering-baseline.md)), not a deployed architecture or a mandatory cloud stack.
+This is an accepted baseline ([ADR-014](../adr/adr-014-data-engineering-baseline.md)), not a deployed architecture or a mandatory cloud stack.
 
 | Guide | Covers |
 | --- | --- |

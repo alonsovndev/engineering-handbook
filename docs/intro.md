@@ -32,17 +32,19 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Git and GitHub](./git/README.md) | Branches, commits, pull requests, protections, releases, hotfixes | Draft |
 | [AI development](./ai-development/README.md) | AGENTS.md, lifecycle, definition of done | Draft |
 | [CI/CD](./ci-cd/README.md) | Reusable workflows, production release controls, and rollback | Draft |
-| [Cloud and platform engineering](./cloud/README.md) | AWS, Cloudflare, Terraform, containers, self-hosting, cost and readiness | Draft |
+| [Cloud and platform engineering](./cloud/README.md) | AWS, Cloudflare, Terraform, containers, self-hosting, cost and readiness | Accepted baseline |
 | [Security](./security/README.md) | Identity, API security, secrets, infrastructure, supply chain and security review | Accepted baseline |
 | [Observability](./observability/README.md) | Sentry, Datadog, telemetry, health, service objectives, recovery and incidents | Accepted baseline |
-| [Data engineering](./data-engineering/README.md) | Ingestion, contracts, modeling, DataOps, governance and warehouse migration | Draft |
-| [Distributed systems](./distributed-systems/README.md) | Messaging, service boundaries, consistency, resilience and operations | Draft |
-| [Generative AI engineering](./generative-ai/README.md) | LLM applications, RAG, agents, MCP, evaluation, security and LLMOps | Draft |
-| [Mobile engineering](./mobile-engineering/README.md) | React Native, Expo, offline storage, synchronization, security and distribution | Draft |
-| [Technical leadership](./technical-leadership/README.md) | Ownership, delegation, decisions, delivery, mentoring and effectiveness | Draft |
+| [Data engineering](./data-engineering/README.md) | Ingestion, contracts, modeling, DataOps, governance and warehouse migration | Accepted baseline |
+| [Distributed systems](./distributed-systems/README.md) | Messaging, service boundaries, consistency, resilience and operations | Accepted baseline |
+| [Generative AI engineering](./generative-ai/README.md) | LLM applications, RAG, agents, MCP, evaluation, security and LLMOps | Accepted baseline |
+| [Mobile engineering](./mobile-engineering/README.md) | React Native, Expo, offline storage, synchronization, security and distribution | Accepted baseline |
+| [Technical leadership](./technical-leadership/README.md) | Ownership, delegation, decisions, delivery, mentoring and effectiveness | Accepted baseline |
 | [Case studies](./case-studies/README.md) | Public project architecture, trade-offs and evidence | Reference |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
+
+An accepted baseline describes the intended standard, not deployment or adoption status. Architecture and backend contain accepted decisions and project-specific details; see the [decision log](./adr/README.md).
 
 ## Writing rules
 
