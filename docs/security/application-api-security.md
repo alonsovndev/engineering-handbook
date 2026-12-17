@@ -33,7 +33,7 @@ Do not rely on frontend route guards to protect backend data. Public build-time 
 - Enforce bounded pagination, request sizes, deadlines, concurrency and rate limits. Apply per-identity and per-resource controls to costly operations such as email, exports and model calls.
 - Verify webhook signatures over the expected raw payload using the provider's documented scheme, enforce replay protection and process retries idempotently.
 - Use narrowly scoped outbound credentials; avoid forwarding user authorization headers to arbitrary destinations.
-- Treat LLM output and tool requests as data, not permission. Enforce tool and resource authorization outside the model, validate structured output and require approval for consequential operations. Follow [AI-assisted development](../ai-development/ai-assisted-development.md) for engineering-agent boundaries.
+- Treat LLM output and tool requests as data, not permission. Enforce tool and resource authorization outside the model, validate structured output and require approval for consequential operations. Follow [AI application security](../generative-ai/security-and-responsible-ai.md) for runtime models and [AI-assisted development](../ai-development/ai-assisted-development.md) for engineering-agent boundaries.
 - Maintain an inventory of exposed endpoints and integrations. Remove obsolete versions, debug routes and unnecessary public documentation where risk requires it.
 
 ## Verification examples
