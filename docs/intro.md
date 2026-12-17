@@ -33,7 +33,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [AI development](./ai-development/README.md) | AGENTS.md, lifecycle, definition of done | Draft |
 | [CI/CD](./ci-cd/README.md) | Reusable workflows, production release controls, and rollback | Draft |
 | [Cloud](./cloud/README.md) | AWS and Cloudflare | Planned |
-| [Security](./security/README.md) | Baseline security practices | Planned |
+| [Security](./security/README.md) | Identity, API security, secrets, infrastructure, supply chain and security review | Draft |
 | [Observability](./observability/README.md) | Sentry, OpenTelemetry | Planned |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |

@@ -43,4 +43,4 @@ Return one error shape from every endpoint. The proposed shape is RFC 9457 probl
 
 ## Security
 
-Authentication and authorization rules belong in [Security](../security/README.md). At minimum, every non-public route declares its auth dependency explicitly, and request bodies are validated by Pydantic schemas rather than parsed by hand.
+Authentication and authorization rules belong in [Security](../security/README.md). See the draft [identity and resource authorization guidance](../security/authentication-authorization.md) and [application and API security](../security/application-api-security.md). At minimum, every non-public route declares its auth dependency explicitly, and request bodies are validated by Pydantic schemas rather than parsed by hand.
