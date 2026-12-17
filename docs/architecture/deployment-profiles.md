@@ -73,3 +73,5 @@ The [Git release standard](../git/releases.md) controls verification and sign-of
 - A profile becomes standard only after a real project applies it (TBD). Until then it is validated offline only.
 
 Terraform modules and CI workflows: [Cloud](../cloud/README.md), [CI/CD](../ci-cd/README.md).
+
+For alternative hosting, infrastructure verification and operational trade-offs, see [platform selection](../cloud/platform-selection.md) and [cost and readiness](../cloud/cost-and-readiness.md). These do not modify the existing profile release path.
