@@ -40,6 +40,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Generative AI engineering](./generative-ai/README.md) | LLM applications, RAG, agents, MCP, evaluation, security and LLMOps | Draft |
 | [Mobile engineering](./mobile-engineering/README.md) | React Native, Expo, offline storage, synchronization, security and distribution | Draft |
 | [Technical leadership](./technical-leadership/README.md) | Ownership, delegation, decisions, delivery, mentoring and effectiveness | Draft |
+| [Case studies](./case-studies/README.md) | Public project architecture, trade-offs and evidence | Reference |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
 
@@ -49,3 +50,5 @@ Within this approach, application architecture, testing, documentation, AI tooli
 - Keep a rule here once. Other repositories link to it.
 - Mark undecided items `TBD` rather than guessing.
 - Use Mermaid for diagrams.
+
+Read [Engineering notes](/blog/) for practical articles distinct from handbook standards.

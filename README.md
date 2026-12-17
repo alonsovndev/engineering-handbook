@@ -36,11 +36,12 @@ docs/
 ├── generative-ai/
 ├── mobile-engineering/
 ├── technical-leadership/
+├── case-studies/
 ├── ecosystem/
 └── adr/
 ```
 
-Start at [`docs/intro.md`](docs/intro.md).
+Start at [`docs/intro.md`](docs/intro.md). Explore [case studies](docs/case-studies/README.md) and the technical articles in `blog/` (published under `/blog/`).
 
 ## Deployment
 

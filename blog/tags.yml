@@ -1,0 +1,12 @@
+ai-development:
+  label: AI-assisted development
+  permalink: /ai-development
+  description: Engineering workflows with AI coding assistants.
+architecture:
+  label: Architecture
+  permalink: /architecture
+  description: Software architecture and technical decisions.
+delivery:
+  label: Delivery
+  permalink: /delivery
+  description: CI/CD, releases and operational evidence.

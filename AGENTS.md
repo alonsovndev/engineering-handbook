@@ -19,6 +19,8 @@ npm run typecheck    # tsc
 
 - `docs/<section>/` holds content. Each folder has `_category_.json` and a `README.md` index.
 - `docs/adr/` holds decisions: `adr-NNN-slug.md`, based on `adr-template.md`.
+- `docs/case-studies/` holds source-grounded public case studies; identify evidence and limitations.
+- `blog/` holds dated technical articles, using existing author/tag metadata and an excerpt marker. Keep articles separate from normative standards; avoid private details and unverified outcome claims.
 - `src/`, `static/`, `docusaurus.config.ts`, `sidebars.ts` are site scaffolding; change them only for site behavior.
 
 ## Writing rules

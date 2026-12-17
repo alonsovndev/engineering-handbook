@@ -43,7 +43,12 @@ const config: Config = {
           // Point this to your repository to enable the "Edit this page" links.
           editUrl: "https://github.com/alonsovndev/engineering-handbook/edit/main/",
         },
-        blog: false,
+        blog: {
+          showReadingTime: true,
+          blogTitle: "Engineering notes",
+          blogDescription: "Practical lessons from software engineering and public projects.",
+          onUntruncatedBlogPosts: "throw",
+        },
         theme: {
           customCss: "./src/css/custom.css",
         },
@@ -82,6 +87,16 @@ const config: Config = {
           position: "left",
         },
         {
+          to: "/docs/case-studies/",
+          label: "Case studies",
+          position: "left",
+        },
+        {
+          to: "/blog/",
+          label: "Blog",
+          position: "left",
+        },
+        {
           to: "/docs/ecosystem/about/",
           label: "About",
           position: "left",
@@ -110,6 +125,14 @@ const config: Config = {
             {
               label: "Repository catalog",
               to: "/docs/ecosystem/repositories/",
+            },
+            {
+              label: "Case studies",
+              to: "/docs/case-studies/",
+            },
+            {
+              label: "Engineering notes",
+              to: "/blog/",
             },
           ],
         },

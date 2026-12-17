@@ -1,0 +1,27 @@
+---
+title: Build once, release deliberately
+slug: build-once-release-deliberately
+authors: alonso
+tags: [delivery, architecture]
+description: Why a merged pull request and a production release are different milestones.
+---
+
+Short-lived branches can keep development moving without making every merge a production deployment. For stateful systems and critical workflows, the distinction between integration and release is worth making explicit.
+
+{/* truncate */}
+
+## Keep the artifact identity
+
+Build a candidate from a known revision, test that candidate, and promote the same immutable digest where possible. A version tag helps people identify the release, but it does not replace the recorded commit, artifact and verification evidence.
+
+## Plan for a hotfix
+
+Production may be behind the latest main branch. A critical fix should start from the actual deployed revision, not accidentally release unrelated changes that are still under review. Validate and approve the isolated fix, then forward-port it to main.
+
+## Consider state, not only code
+
+An older application may not understand a newer schema. Design migrations with compatibility and recovery in mind. Restoring an old database backup can lose legitimate transactions, so it needs its own decision and reconciliation plan.
+
+For low-risk documentation, continuous deployment can still be the simplest choice. The point is to choose a release policy by risk rather than branch count.
+
+See the [release and recovery controls](/docs/ci-cd/release-pipeline/) and [isolated hotfix guidance](/docs/git/hotfixes/).

@@ -35,6 +35,8 @@ The arrows describe conceptual relationships, not runtime dependencies or automa
 | Start a new application or documentation site | [Repository catalog](./repositories.md#application-templates) |
 | Reuse CI/CD, infrastructure or Python libraries | [Repository catalog](./repositories.md#delivery-and-infrastructure) |
 | Explore an example application | [Open Projects Hub](./repositories.md#reference-applications) |
+| Explore implementation lessons | [Case studies](../case-studies/README.md) |
+| Read technical articles | [Engineering notes](/blog/) |
 | Learn about the author | [About the author](./about.md) |
 
 Read the [repository catalog](./repositories.md) for current entry points and known limitations. Each project's own README, release notes and documentation are the source of truth for its availability and implementation details.

@@ -1,0 +1,25 @@
+---
+title: Change your AI, keep your standards
+slug: change-your-ai-keep-your-standards
+authors: alonso
+tags: [ai-development, architecture]
+description: A practical approach to portable AI-assisted engineering workflows.
+---
+
+Switching coding assistants should not mean starting over with engineering conventions. The problem is not just which model produces the best code; it is how to keep the work understandable, verifiable and consistent.
+
+{/* truncate */}
+
+## Separate the playbook from the tool
+
+Put shared engineering principles in a handbook, project-specific requirements in the repository, and reusable workflow instructions in a portable configuration layer. Each assistant can expose those instructions using its own supported mechanism.
+
+For example, Code Agent Harness documents `/start-work` in Claude Code and OpenCode, with `$start-work` as a Codex equivalent. The interface differs, while the intended engineering process stays recognizable.
+
+## Preserve human control
+
+A workflow can help establish a plan, inspect the impact, implement a scoped change and verify it. It cannot prove that a model followed every rule. Review the actual diff, test results and permissions. Use an explicit handoff when switching assistants rather than assuming conversation context or credentials transfer.
+
+The aim is less duplicated setup, not autonomous provider orchestration. Productivity and correctness still need evidence.
+
+Explore the [Code Agent Harness case study](/docs/case-studies/code-agent-harness/) and the [AI-assisted development guide](/docs/ai-development/ai-assisted-development/).
