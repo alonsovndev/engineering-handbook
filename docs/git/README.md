@@ -33,7 +33,7 @@ Use a single permanent `main` branch, short-lived working branches, and squash m
 3. [Open a draft pull request](./pull-requests.md) into the owning repository's `main`.
 4. Run verification, record evidence, and complete review.
 5. Squash and merge when the [merge requirements](./pull-requests.md#rules) are met, then delete the working branch.
-6. Follow the project's [release path](./releases.md#delivery-paths). Merging and deploying are separate decisions, even when a hosting provider automates deployment on merge.
+6. Follow the project's [release path](./releases.md#delivery-paths). For controlled releases, publish an approved version from a tested commit rather than deploying the latest `main`. For production incidents, use the [hotfix runbook](./hotfixes.md). Merging and deploying are separate decisions, even when a hosting provider automates deployment on merge.
 
 ## Guides
 
@@ -43,4 +43,5 @@ Use a single permanent `main` branch, short-lived working branches, and squash m
 | [Commit messages](./commits.md) | Conventional Commits, breaking changes, and squash history |
 | [Pull requests](./pull-requests.md) | Draft, describe, verify, review, and merge a change |
 | [GitHub repository protections](./branch-protection.md) | Required repository settings and what remains unverified |
-| [Releases and artifact promotion](./releases.md) | Choose a release path, promote a tested artifact, and recover safely |
+| [Releases and artifact promotion](./releases.md) | Choose a continuous or controlled release, approve a tested artifact, and recover safely |
+| [Production hotfixes](./hotfixes.md) | Fix a deployed version without shipping unreleased changes; forward-port to main |

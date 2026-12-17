@@ -34,7 +34,19 @@ Require checks that run for every PR targeting `main`; avoid workflow filters th
 - Enable automatic deletion of merged head branches. Fork contributors may need to delete their own branch.
 - Keep protections active for administrators and avoid bypass entries that turn the PR requirement into an optional step.
 
-These capabilities depend on the GitHub plan and repository visibility. Verify availability and effective enforcement before reporting a repository as protected. See [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+These capabilities depend on the GitHub plan and repository visibility. Verify availability and effective enforcement before reporting a repository as protected. On plans that do not support the necessary protections for private repositories, document the gap, restrict write access, require recorded human release approval, and prevent uncontrolled production publishing in deployment code. **Documented intent is not an enforceable repository rule.** See [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+
+## Release tags and deployment permissions
+
+For repositories with controlled production releases:
+
+- Where supported, apply tag rulesets to `v*` release tags: restrict creation to maintainers/release automation; block updates and deletions after publication; monitor attempts to rewrite a release tag.
+- Treat creating and publishing a GitHub Release as a production-sensitive operation. A `release.published` workflow must independently verify the **tag's resolved SHA**, required CI/staging evidence, recorded sign-off, and authorization for either a regular release or an [isolated hotfix](./hotfixes.md).
+- Use GitHub Environments and required approval/restricted deployment refs where supported; verify availability for the repository's plan and visibility. A secret accessible to unreviewed CI is **not** an adequate production approval gate.
+- Ensure deployment and rollback workflows share a production lock and use narrowly scoped tokens/secrets. Never grant an untrusted PR execution path access to production credentials.
+- Verify that the hosting provider is not also automatically publishing merges from `main` when the project uses a controlled release trigger.
+
+See [release and recovery controls](../ci-cd/release-pipeline.md) and [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
 ## Handbook configuration status
 

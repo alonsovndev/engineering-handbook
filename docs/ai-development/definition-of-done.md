@@ -23,6 +23,8 @@ A change is done when all of the following hold.
 | UI change | Screenshot or recording in the PR; keyboard and accessible-name check |
 | New dependency | Reason stated and approved |
 | Architectural decision | ADR added |
+| Production behavior or deployment change | Release impact, compatibility and rollback plan documented; see [release controls](../ci-cd/release-pipeline.md) |
+| Urgent production hotfix | Isolated validated release plus mandatory [forward-port to main](../git/hotfixes.md#5-forward-port-to-main-mandatory) |
 
 ## Reporting
 

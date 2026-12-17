@@ -8,7 +8,9 @@ Use `main` as the only permanent branch. Branches manage collaboration; environm
 
 ## Model
 
-Cut short-lived working branches from `main` and merge them through pull requests. Keep `main` releasable: split unfinished work into safe increments or isolate it behind a disabled feature flag. A merge does not necessarily deploy to production; see [releases](./releases.md).
+For normal work, cut short-lived working branches from `main` and merge them through pull requests. Keep `main` releasable: split unfinished work into safe increments or isolate it behind a disabled feature flag. A merge does not necessarily deploy to production; see [releases](./releases.md).
+
+**Production incident exception:** when `main` contains unreleased changes, create a temporary `hotfix/*` branch from the exact **deployed production tag/SHA**, not from the latest `main`. Test and release the isolated fix, then bring it back through a reviewed `fix/*` PR into `main`. No permanent extra branch or regular `dev → main` promotion flow is introduced. See [hotfixes](./hotfixes.md) and [ADR-010](../adr/adr-010-controlled-releases-and-hotfixes.md).
 
 [![Contribution workflow: branch from main, open a PR into main, pass CI, record review evidence, and update the branch before squash merging. After merge, delete the working branch and follow the release policy.](../../static/img/git/branch-workflow.png)](pathname:///img/git/branch-workflow.png)
 
@@ -24,7 +26,8 @@ Select the diagram to open it at full size. The steps below describe the same wo
 | Prefix | Use |
 | --- | --- |
 | `feat/` | New behavior |
-| `fix/` | Bug fixes, including urgent production fixes |
+| `fix/` | Ordinary bug fixes and mandatory forward-ports of production hotfixes |
+| `hotfix/` | Temporary emergency fix starting at the deployed production version, not `main` |
 | `docs/` | Documentation |
 | `chore/` | Tooling and maintenance |
 | `refactor/` | Restructuring without changing behavior |
@@ -36,7 +39,7 @@ Use lowercase kebab-case, such as `feat/add-export` or `fix/42-token-expiration`
 
 - Never commit or push directly to `main`. All changes arrive through a pull request and its checks.
 - Keep branches small and short-lived so review and integration remain manageable.
-- Start with a clean working tree and an up-to-date `main`.
+- Start normal branches with a clean working tree and an up-to-date `main`; the isolated `hotfix/*` exception starts from the verified production tag/SHA.
 - Never force-push a shared or protected branch. Rewriting your own unmerged working branch requires coordination with anyone using it; agents also need explicit approval.
 - Merge using the [pull-request rules](./pull-requests.md), then delete the head branch. There is no promotion PR or back-sync step.
 
