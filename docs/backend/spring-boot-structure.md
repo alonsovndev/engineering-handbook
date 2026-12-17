@@ -56,7 +56,7 @@ Select adapters in the composition root using typed validated configuration. Use
 
 Follow [REST API](./rest-api.md) for versioned endpoints, camelCase JSON, pagination and explicit authorization. Validate input at presentation, enforce invariants and resource authorization in use cases. Use Spring Security or established identity integrations when needed; avoid custom cryptography. See [authentication](../security/authentication-authorization.md).
 
-Centralize exception mapping with Spring ProblemDetail for RFC 9457 responses consistent with proposed [ADR-009](../adr/adr-009-problem-details-for-error-responses.md). Do not expose internal errors. Maintain OpenAPI and limit interactive docs exposure by environment.
+Centralize exception mapping with Spring ProblemDetail for RFC 9457 responses consistent with [ADR-009](../adr/adr-009-problem-details-for-error-responses.md). Do not expose internal errors. Maintain OpenAPI and limit interactive docs exposure by environment.
 
 ## Deployment and monitoring
 

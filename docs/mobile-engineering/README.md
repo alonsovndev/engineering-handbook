@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Build mobile applications for real device conditions: intermittent connectivity, process termination, restricted background execution, limited storage and platform-specific permissions.
 
-The proposed [ADR-017](../adr/adr-017-mobile-engineering-baseline.md) selects React Native with Expo and TypeScript as the starting point for new cross-platform applications when suitable. Native development remains an alternative for demonstrated platform requirements.
+The accepted [ADR-017](../adr/adr-017-mobile-engineering-baseline.md) selects React Native with Expo and TypeScript as the starting point for new cross-platform applications when suitable. Native development remains an alternative for demonstrated platform requirements.
 
 | Guide | Covers |
 | --- | --- |

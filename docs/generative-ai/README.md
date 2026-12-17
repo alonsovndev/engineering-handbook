@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Build AI-enabled products with measurable quality, explicit security boundaries and controlled operational cost. This section covers the software that uses models at runtime; [AI-assisted development](../ai-development/README.md) covers tools engineers use to build software.
 
-The baseline is proposed in [ADR-016](../adr/adr-016-generative-ai-baseline.md). It is not a claim that every reference project implements all techniques.
+The baseline is accepted in [ADR-016](../adr/adr-016-generative-ai-baseline.md). It is not a claim that every reference project implements all techniques.
 
 | Guide | Covers |
 | --- | --- |

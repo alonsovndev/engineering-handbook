@@ -1,6 +1,7 @@
 # ADR-017: React Native and Expo mobile baseline
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-12-17
 
 ## Context

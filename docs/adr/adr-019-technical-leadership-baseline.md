@@ -1,6 +1,7 @@
 # ADR-019: Outcome-oriented technical leadership
 
-- **Status**: Proposed
+- **Status**: Accepted
+- **Accepted on**: 2026-12-17
 - **Date**: 2026-12-17
 
 ## Context

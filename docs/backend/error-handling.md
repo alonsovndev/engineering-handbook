@@ -8,13 +8,13 @@ Each layer reports failures in its own terms, and one place in the presentation 
 
 Why: when a domain rule raises `HTTPException`, the rule is tied to the web framework and cannot run from a batch job or a unit test. When every route builds its own error body, clients get a different shape from each endpoint. Translating at one boundary keeps the rules reusable and the responses uniform.
 
-This page covers how errors move through the layers. The status codes are in [REST API](./rest-api.md), and the proposed error shape is in [ADR-009](../adr/adr-009-problem-details-for-error-responses.md). The validation rules by layer are in [Domain modeling](../architecture/domain-modeling.md#where-validation-lives).
+This page covers how errors move through the layers. The status codes are in [REST API](./rest-api.md), and the accepted error contract is in [ADR-009](../adr/adr-009-problem-details-for-error-responses.md). The validation rules by layer are in [Domain modeling](../architecture/domain-modeling.md#where-validation-lives).
 
 ## Rules
 
 Existing standards:
 
-- Return one error shape from every endpoint ([REST API](./rest-api.md#errors)). The shape is still `TBD`; the proposal is [ADR-009](../adr/adr-009-problem-details-for-error-responses.md).
+- Return RFC 9457 problem details for application-generated API errors, with the documented health-probe exception ([ADR-009](../adr/adr-009-problem-details-for-error-responses.md)).
 - Never leak internals on a 500 ([REST API](./rest-api.md#status-codes)).
 - Log an exception once, where it is handled, with the stack trace ([Logging](./logging.md#rules)).
 
@@ -60,7 +60,8 @@ The status codes are defined in [REST API](./rest-api.md#status-codes). As guida
 | The resource does not exist | 404 | `StoryNotFoundError` |
 | The request conflicts with current state | 409 | `OrderAlreadyConfirmedError` |
 | A value breaks a business rule | 422 | `NegativeAmountError` |
-| The request shape or types are invalid | 422 (see [400 or 422](#400-or-422)) | Pydantic `RequestValidationError` |
+| Malformed request syntax | 400 | Invalid JSON |
+| Well-formed request fails schema validation | 422 | Invalid field type or missing required field |
 | Credentials are missing or invalid | 401 | Authentication dependency |
 | The caller is not allowed | 403 | Authorization dependency |
 | Anything unexpected | 500 | A bug or a failed dependency |
@@ -69,7 +70,7 @@ Consider answering 404 instead of 403 when revealing that a resource exists is i
 
 ## Error response shape
 
-[ADR-009](../adr/adr-009-problem-details-for-error-responses.md) proposes RFC 9457 problem details. It is Proposed, so treat the shape below as a draft until the ADR is accepted.
+[ADR-009](../adr/adr-009-problem-details-for-error-responses.md) accepts RFC 9457 problem details. Return `application/problem+json` with `type`, `title`, `status` and `requestId`. Document the operational health-probe exception.
 
 ```json
 {
@@ -80,7 +81,26 @@ Consider answering 404 instead of 403 when revealing that a resource exists is i
 }
 ```
 
-`example.com` is a placeholder. The `type` format, the item shape of the `errors` list used for validation failures, and `instance` are `TBD` in the ADR.
+Use stable HTTPS type URIs under the service's control; `example.com` is a placeholder. For generic status-only errors use `about:blank` and the standard HTTP reason phrase. Omit `instance` by default. Example field-validation extension:
+
+```json
+{
+  "type": "https://example.com/problems/validation-failed",
+  "title": "Validation failed",
+  "status": 422,
+  "requestId": "3f2b8c1e-6d1a-4a53-9f55-0c1d2e3f4a5b",
+  "errors": [
+    {
+      "location": "body",
+      "path": ["items", 0, "quantity"],
+      "code": "greaterThanZero",
+      "message": "Quantity must be greater than zero."
+    }
+  ]
+}
+```
+
+Map validation locations to wire field names and safe array indexes. Use an empty path for a whole-input error. Never include rejected input or raw framework errors. See the ADR for the complete contract.
 
 ## FastAPI wiring
 
@@ -115,7 +135,7 @@ def problem_body(spec: ProblemSpec, request_id: str, **extensions: object) -> di
     }
 ```
 
-The response builder and the registration use FastAPI, so they belong in `presentation`. `get_request_id` stands for reading the ID that the request-ID middleware from [Logging](./logging.md#rules) stored for the request. How it is exposed: `TBD`.
+The response builder and the registration use FastAPI, so they belong in `presentation`. `get_request_id` stands for reading the ID that the request-ID middleware from [Logging](./logging.md#rules) stored for the request. Store a validated or generated request ID in request state at the outer request boundary; ensure the unexpected-error handler can retrieve it or generate and log a safe fallback.
 
 ```python
 from fastapi import FastAPI, Request
@@ -136,13 +156,13 @@ def register_problem(app: FastAPI, error_type: type[Exception], spec: ProblemSpe
 
 `main.py` stays limited to app creation and registration ([FastAPI structure](./fastapi-structure.md#layout)), so it calls one registration function per feature, for example `register_problem(app, OrderAlreadyConfirmedError, ORDER_ALREADY_CONFIRMED)`.
 
-Registering an exception type means `presentation` imports it. The [dependency table](./fastapi-structure.md#dependency-direction) lets `presentation` import `application` and `shared`, and not domain entities directly. It does not say whether domain exception types are allowed. How `presentation` gets them (for example `application` re-exporting the exceptions it lets propagate, or an allowed import from `domain`): `TBD`, and either choice means a change to FastAPI structure.
+Registering an exception type means `presentation` imports it. The [dependency table](./fastapi-structure.md#dependency-direction) lets `presentation` import `application` and `shared`, and not domain entities directly. Expose expected domain exception types through an explicit application-layer error contract (for example, re-export named exception types a use case may propagate). Presentation imports that contract, not domain entities.
 
-Three handlers cover errors that no feature raises. Where these cross-feature handlers live: `TBD`.
+Place cross-feature HTTP handlers in `shared/presentation/` and register them at startup.
 
-- **Validation failures.** FastAPI's default response for `RequestValidationError` does not use the shared shape, so override it. Pydantic's error entries include the rejected input value, so copy only the field and the message into the response.
+- **Validation failures.** FastAPI's default response for `RequestValidationError` does not use the shared shape, so override it. Map malformed JSON to 400 and well-formed invalid input to 422. Translate validation errors into the safe location/path/code/message contract; do not blindly copy messages that may echo input.
 - **Framework HTTP errors.** Override the handler for Starlette's `HTTPException`, so an unknown route or a disallowed method also returns the shared shape. Copy `error.headers` onto the response, because a 405 carries `Allow` and a 401 can carry `WWW-Authenticate`.
-- **Unexpected exceptions.** Register a handler for `Exception` that logs the error once with its stack trace and returns a 500 with a fixed title and no details. Starlette runs this handler outside user middleware and re-raises the exception afterwards, so the server may log it again and the request ID may not be available to it. Both are `TBD`.
+- **Unexpected exceptions.** Register a handler for `Exception` that logs the error once with its stack trace and returns a 500 with a fixed title and no details. Starlette runs this handler outside user middleware and re-raises the exception afterwards, so the server may log it again and the request ID may not be available to it. Read the request ID from request state rather than depending solely on middleware context; configure server and telemetry logging to avoid duplicate reports while preserving diagnostic evidence. Test the actual server stack.
 
 ```python
 async def handle_unexpected(request: Request, error: Exception) -> JSONResponse:
@@ -152,11 +172,11 @@ async def handle_unexpected(request: Request, error: Exception) -> JSONResponse:
 
 The event name is an example. The snippets are illustrative and omit imports and the `INTERNAL_ERROR` spec.
 
-Log level for errors that map to a 4xx response: `TBD`.
+Expected 4xx responses are normally DEBUG/INFO; use WARNING for meaningful abuse, security or unusual failure signals. Do not log sensitive payloads.
 
 ## 400 or 422
 
-[REST API](./rest-api.md#status-codes) lists 400 for a malformed request and 422 for failed validation, but does not define the boundary. FastAPI returns 422 for both invalid JSON and failed validation by default, so a 400 is produced only if you add a handler for it. Where the boundary sits: `TBD`.
+Use 400 for malformed syntax (including invalid JSON); 422 for well-formed input failing schema or business validation; 409 for current-state conflicts. Preserve protocol-specific statuses (for example 415 for unsupported media type). FastAPI's default handling of invalid JSON needs explicit mapping; verify against the installed version.
 
 ## Common mistakes
 
@@ -187,6 +207,6 @@ def test_missing_story_returns_problem_details(client):
 ## Related
 
 - [REST API](./rest-api.md): status codes and the error shape.
-- [ADR-009](../adr/adr-009-problem-details-for-error-responses.md): the proposed shape.
+- [ADR-009](../adr/adr-009-problem-details-for-error-responses.md): the accepted contract.
 - [Domain modeling](../architecture/domain-modeling.md): named exceptions and where validation lives.
 - [Logging](./logging.md): log once, request IDs.

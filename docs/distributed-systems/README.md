@@ -6,7 +6,7 @@ sidebar_position: 1
 
 Distribution introduces independent failure, network uncertainty and cross-service consistency costs. Start with the simplest topology that meets the requirement; an asynchronous worker does not require a full microservice architecture.
 
-This baseline is proposed in [ADR-015](../adr/adr-015-distributed-systems-baseline.md). The existing [modular monolith guidance](../architecture/monolith-or-services.md) remains governed by ADR-008.
+This baseline is accepted in [ADR-015](../adr/adr-015-distributed-systems-baseline.md). The existing [modular monolith guidance](../architecture/monolith-or-services.md) remains governed by ADR-008.
 
 | Guide | Covers |
 | --- | --- |

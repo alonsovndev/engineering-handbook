@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Start with one deployable application organized into well-separated features (a modular monolith). Split into separate services only for a concrete, measured reason.
 
-Status: proposed in [ADR-008](../adr/adr-008-modular-monolith-by-default.md). Until that ADR is accepted, treat this page as guidance, not a standard.
+Status: accepted in [ADR-008](../adr/adr-008-modular-monolith-by-default.md).
 
 Why: splitting an application into services adds costs on day one: network failures between components, versioned contracts, distributed tracing, separate deployments, data consistency across stores, and a harder local setup. The benefits (independent scaling, independent releases) depend on a future that may not arrive. This is [KISS and YAGNI](./design-principles.md) applied to system structure.
 
@@ -60,7 +60,7 @@ Design the monolith so a feature could be extracted later, without building for 
 - Keep each feature's layers and code together ([feature-first](./feature-first.md)).
 - Have other code depend on a feature's public interface, not its internals.
 - Keep external collaborators behind [ports](./clean-architecture.md#layers), so moving a call from in-process to over the network changes an adapter, not business rules.
-- Which feature owns which database tables, and whether features may join across them: TBD.
+- Each feature owns writes to its tables. Use public application interfaces across features; document justified read-only joins or projections, preserve authorization and avoid hidden coupling. Keep local transactions for shared invariants.
 
 ## Record the decision
 

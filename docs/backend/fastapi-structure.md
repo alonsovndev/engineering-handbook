@@ -56,7 +56,7 @@ Inner layers never import outer layers. Infrastructure implements domain and app
 | `domain` | standard library, itself | application, infrastructure, presentation |
 | `application` | domain, shared | infrastructure, presentation |
 | `infrastructure` | domain, application ports | presentation |
-| `presentation` | application, shared | domain entities directly |
+| `presentation` | application (including its public exception contract), shared | domain entities directly |
 
 Enforce this with an architecture test that parses imports (see [backend testing](../testing/backend-testing.md)). Rules that are not tested drift.
 
@@ -87,6 +87,6 @@ Enforce this with an architecture test that parses imports (see [backend testing
 - Run as a non-root user (`appuser`, uid 999).
 - Set `PYTHONUNBUFFERED=TRUE` and `PYTHONDONTWRITEBYTECODE=TRUE`.
 - `EXPOSE 8080`. Local `make dev` may use another port; document both in the repository README.
-- Run migrations in the container entrypoint script before the server starts; the app must not start serving if they fail.
+- Run migrations as a separate, serialized deployment step before starting the new application version. Local Compose may use a one-off migration service; the application process must not run migrations at startup. See [database and migrations](./database-and-migrations.md).
 - Never copy `.env` into the image.
 - `compose.yaml` provides `app` and `postgres` for local development.
