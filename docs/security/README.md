@@ -13,6 +13,7 @@ Security is an engineering responsibility from design through operation, not a f
 | [Authentication and authorization](./authentication-authorization.md) | Identity, sessions, OAuth/OIDC, passwords, roles, tenant and resource boundaries |
 | [Application and API security](./application-api-security.md) | Input, output, browser controls, abuse prevention and API hardening |
 | [Secrets, configuration and infrastructure](./secrets-and-infrastructure.md) | Environment isolation, secrets, database roles, encryption and cloud permissions |
+| [Configuration management](./configuration-management.md) | Profiles, typed settings and configuration verification |
 | [Software supply chain](./supply-chain.md) | Dependencies, CI trust, packages, containers and release integrity |
 | [Security review and response](./security-review.md) | Threat modeling, evidence, review checklist and incident response |
 
