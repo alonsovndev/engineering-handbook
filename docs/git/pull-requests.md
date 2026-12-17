@@ -118,3 +118,5 @@ N/A
 - Apply the approval policy in [branch protection](./branch-protection.md#required-settings): solo repositories self-review; teams require one independent human approval. New reviewable changes require renewed approval.
 - AI review is a first pass, not a replacement for a human review where one is required.
 - Record preview or local review evidence for frontend and documentation changes; see [releases](./releases.md#previews-and-review-evidence).
+
+See [reviews and mentoring](../technical-leadership/reviews-and-mentoring.md) for constructive feedback and coaching practices; the approval policy above is unchanged.

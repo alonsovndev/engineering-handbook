@@ -39,6 +39,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Distributed systems](./distributed-systems/README.md) | Messaging, service boundaries, consistency, resilience and operations | Draft |
 | [Generative AI engineering](./generative-ai/README.md) | LLM applications, RAG, agents, MCP, evaluation, security and LLMOps | Draft |
 | [Mobile engineering](./mobile-engineering/README.md) | React Native, Expo, offline storage, synchronization, security and distribution | Draft |
+| [Technical leadership](./technical-leadership/README.md) | Ownership, delegation, decisions, delivery, mentoring and effectiveness | Draft |
 | [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
 

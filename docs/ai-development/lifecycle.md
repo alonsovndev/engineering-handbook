@@ -37,3 +37,5 @@ flowchart TD
 ## Handoffs
 
 When work moves between agents or sessions, state: the goal, constraints, files involved, what is done, what remains, and the commands that verify it. Mark unknowns `TBD`.
+
+For team ownership, scoped delegation and delivery communication, see [technical leadership](../technical-leadership/README.md).
