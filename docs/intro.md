@@ -32,7 +32,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Git and GitHub](./git/README.md) | Branches, commits, pull requests, protections, releases, hotfixes | Draft |
 | [AI development](./ai-development/README.md) | AGENTS.md, lifecycle, definition of done | Draft |
 | [CI/CD](./ci-cd/README.md) | Reusable workflows, production release controls, and rollback | Draft |
-| [Cloud](./cloud/README.md) | AWS and Cloudflare | Planned |
+| [Cloud and platform engineering](./cloud/README.md) | AWS, Cloudflare, Terraform, containers, self-hosting, cost and readiness | Draft |
 | [Security](./security/README.md) | Identity, API security, secrets, infrastructure, supply chain and security review | Accepted baseline |
 | [Observability](./observability/README.md) | Sentry, Datadog, telemetry, health, service objectives, recovery and incidents | Accepted baseline |
 | [Data engineering](./data-engineering/README.md) | Ingestion, contracts, modeling, DataOps, governance and warehouse migration | Draft |
