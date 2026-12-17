@@ -17,6 +17,7 @@ I work with Python, Java, TypeScript, React, AWS, distributed systems and data p
 - Automate repeatable work, but keep engineering ownership and human judgment.
 - Verify behavior through tests and operational evidence rather than assumptions.
 - Share reusable lessons without exposing confidential information.
+- Develop shared engineering judgment through ownership, mentoring and constructive review.
 
 The handbook is a personal reference drawn from experience, experimentation and public projects. It does not represent an employer's policies or imply that every documented practice has been validated in production.
 
