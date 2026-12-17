@@ -1,6 +1,6 @@
 # engineering-handbook
 
-A personal engineering reference built on practical experience and lessons learned, covering backend, frontend, testing, Git, data engineering, AI development, and the decisions behind them. Shared for others to learn from and adapt to their own context. Built with [Docusaurus](https://docusaurus.io/).
+A personal engineering reference built on practical experience and lessons learned, covering backend, frontend, testing, Git, data engineering, AI-assisted development, generative AI engineering, and the decisions behind them. Shared for others to learn from and adapt to their own context. Built with [Docusaurus](https://docusaurus.io/).
 
 The approach used here: one engineering platform, multiple deployment profiles (static, lean, enterprise).
 
@@ -33,6 +33,7 @@ docs/
 ├── data-engineering/
 ├── distributed-systems/
 ├── ai-development/
+├── generative-ai/
 ├── ecosystem/
 └── adr/
 ```

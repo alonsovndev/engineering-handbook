@@ -8,3 +8,5 @@ AI tools (Claude, Codex, OpenCode) are part of the normal engineering lifecycle.
 | [Lifecycle](./lifecycle.md) | From idea to pull request |
 | [Definition of done](./definition-of-done.md) | Checks before a change is complete |
 | [AI-assisted development and coding agents](./ai-assisted-development.md) | Portable workflows, optional Code Agent Harness integration and human control |
+
+For building AI-enabled products rather than using coding assistants, see [Generative AI engineering](../generative-ai/README.md).

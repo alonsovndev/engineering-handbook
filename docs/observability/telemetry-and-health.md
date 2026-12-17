@@ -41,3 +41,5 @@ Map probes to platform behavior deliberately: a health failure may cause routing
 - Frontend/mobile: crashes, failed journeys and performance by release; avoid collecting sensitive session content.
 
 Verify signals using safe test traffic, known failures and deployment identity. Treat missing telemetry as unknown, not healthy. Use [Sentry or Datadog](./monitoring-platforms.md) according to the selected profile.
+
+For model-specific usage, quality and cost controls, see [LLMOps and cost](../generative-ai/llmops-and-cost.md).
