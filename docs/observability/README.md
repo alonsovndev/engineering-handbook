@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Observability and reliability
 
-**Status:** Proposed baseline in [ADR-012](../adr/adr-012-observability-and-reliability.md). Tool selection is intentional; implementation and operational verification remain project-specific.
+**Status:** Baseline accepted in [ADR-012](../adr/adr-012-observability-and-reliability.md). Tool selection is intentional; implementation and operational verification remain project-specific.
 
 Observability explains what a system is doing and why. Reliability measures whether it delivers the expected user outcome over time.
 

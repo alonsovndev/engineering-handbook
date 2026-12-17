@@ -1,6 +1,6 @@
 # ADR-013: Java and Spring Boot backend baseline
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Date**: 2026-12-17
 
 ## Context

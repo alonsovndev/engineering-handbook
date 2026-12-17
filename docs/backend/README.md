@@ -1,6 +1,6 @@
 # Backend
 
-Python with FastAPI is the default for new personal, freelance, SaaS, and open-source projects. Java with Spring Boot is the JVM alternative; see the proposed Java baseline.
+Python with FastAPI is the default for new personal, freelance, SaaS, and open-source projects. Java with Spring Boot is the JVM alternative; see the Java baseline.
 
 | Page | Covers |
 | --- | --- |

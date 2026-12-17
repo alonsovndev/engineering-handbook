@@ -1,6 +1,6 @@
 # ADR-012: Sentry-first observability; Datadog for complex systems
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Date**: 2026-12-17
 
 ## Context
