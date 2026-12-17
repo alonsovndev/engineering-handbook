@@ -7,3 +7,4 @@ AI tools (Claude, Codex, OpenCode) are part of the normal engineering lifecycle.
 | [AGENTS.md conventions](./agents-md-conventions.md) | What every repository's agent context contains |
 | [Lifecycle](./lifecycle.md) | From idea to pull request |
 | [Definition of done](./definition-of-done.md) | Checks before a change is complete |
+| [AI-assisted development and coding agents](./ai-assisted-development.md) | Portable workflows, optional Code Agent Harness integration and human control |
