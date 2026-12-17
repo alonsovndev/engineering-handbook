@@ -76,3 +76,11 @@ The engineer remains responsible for the final result, regardless of which assis
 - [Code Agent Harness quickstart](https://github.com/alonsovndev/code-agent-harness/blob/main/docs/quickstart.md)
 - [Real engineering workflow examples](https://github.com/alonsovndev/code-agent-harness/blob/main/docs/example-workflows.md)
 - [Switching AI coding assistants](https://github.com/alonsovndev/code-agent-harness/blob/main/docs/switching-ai-tools.md)
+
+## Delegated coding execution
+
+For unattended coding tasks, submit typed, bounded requests to a trusted broker rather than executing arbitrary privileged commands. Independently authorize the repository, base, agent, allowed files and test profile. Run coding and tests in isolation without publisher or deployment credentials. Validate changes independently of the model, then publish a draft PR with a separate scoped identity for human review and independent CI.
+
+Treat prompts, repository instructions and agent output as untrusted for security decisions. Pin and review workflow configuration; native skills and prompts are not enforcement boundaries. Verify interactive workflow compatibility before using it in a noninteractive broker. Conversational intent does not authorize merging, deployment or retrying uncertain publication.
+
+See [secure self-hosted coding agents](../case-studies/secure-self-hosted-ai-agents.md).
