@@ -16,6 +16,8 @@ Separate non-sensitive settings from credentials and keep the runtime identity l
 
 [profileconf](https://github.com/alonsovndev/python-config-library) illustrates typed profile configuration; it is not a secret manager. Use strict required-variable resolution for secrets and review runtime overrides.
 
+See [configuration management](./configuration-management.md) for profile conventions, precedence and validation tests.
+
 ## Database and data access
 
 | Identity | Allowed responsibility |

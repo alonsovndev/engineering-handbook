@@ -39,6 +39,10 @@ The arrows describe conceptual relationships, not runtime dependencies or automa
 
 Read the [repository catalog](./repositories.md) for current entry points and known limitations. Each project's own README, release notes and documentation are the source of truth for its availability and implementation details.
 
+## Adoption and follow-up
+
+See [shared libraries](./shared-libraries.md) for reuse and release guidance and the [implementation backlog](./implementation-backlog.md) for repository alignment work. Define and approve handbook standards first; implement changes in separate repository pull requests.
+
 ## Learn through feedback
 
 Start with the smallest approach that solves the problem. Validate it in the relevant project, record its trade-offs and feed reusable lessons back into the handbook. A proposed change to an established standard follows the existing [ADR process](../adr/README.md).

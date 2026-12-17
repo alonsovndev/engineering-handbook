@@ -28,7 +28,7 @@ The harness does not orchestrate AI providers. DevWorkWire addresses work-item o
 | [template-react-native](https://github.com/alonsovndev/template-react-native) | Exploring a mobile application foundation |
 | [template-docs](https://github.com/alonsovndev/template-docs) | Creating a Docusaurus project documentation site |
 
-The Java, Astro and Next.js templates exist even though their handbook standards are not complete. The React Native repository is an early placeholder with minimal documentation; do not treat it as a ready-to-use starter.
+The Java, Astro and Next.js templates are reference implementations; check the linked handbook sections and [implementation backlog](./implementation-backlog.md) for alignment status. The React Native repository is an early placeholder with minimal documentation; do not treat it as a ready-to-use starter.
 
 See [Backend](../backend/README.md), [Frontend](../frontend/README.md) and [Testing](../testing/README.md) for the existing standards.
 
@@ -49,6 +49,8 @@ See [CI/CD](../ci-cd/README.md), [Cloud](../cloud/README.md) and [deployment pro
 | [python-config-library](https://github.com/alonsovndev/python-config-library) (profileconf) | Typed profile-based Python configuration | Consult the README for installation and publication status |
 
 See the [authentication standards](../security/authentication-authorization.md) and [configuration and secrets guidance](../security/secrets-and-infrastructure.md) when evaluating these libraries.
+
+See [shared library standards](./shared-libraries.md) for adoption, compatibility and release practices.
 
 ## Reference applications
 
