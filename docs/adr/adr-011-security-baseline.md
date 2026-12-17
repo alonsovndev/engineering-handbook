@@ -1,6 +1,6 @@
 # ADR-011: Risk-based security baseline
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Date**: 2026-12-17
 
 ## Context

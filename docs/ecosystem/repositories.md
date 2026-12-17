@@ -48,7 +48,7 @@ See [CI/CD](../ci-cd/README.md), [Cloud](../cloud/README.md) and [deployment pro
 | [python-auth-library](https://github.com/alonsovndev/python-auth-library) (pyauthkit) | Authentication building blocks: tokens, password hashing, lockout and optional FastAPI/SQLAlchemy adapters | Applications own their user model and persistence; perform an application-specific security review |
 | [python-config-library](https://github.com/alonsovndev/python-config-library) (profileconf) | Typed profile-based Python configuration | Consult the README for installation and publication status |
 
-See the draft [authentication standards](../security/authentication-authorization.md) and [configuration and secrets guidance](../security/secrets-and-infrastructure.md) when evaluating these libraries.
+See the [authentication standards](../security/authentication-authorization.md) and [configuration and secrets guidance](../security/secrets-and-infrastructure.md) when evaluating these libraries.
 
 ## Reference applications
 
