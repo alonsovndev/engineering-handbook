@@ -18,6 +18,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-010](./adr-010-controlled-releases-and-hotfixes.md) | Controlled production releases and isolated hotfixes | Accepted; amends [ADR-007](./adr-007-main-only-git-workflow.md) release rules |
 | [ADR-011](./adr-011-security-baseline.md) | Risk-based security baseline | Accepted |
 | [ADR-012](./adr-012-observability-and-reliability.md) | Sentry-first observability; Datadog for complex systems | Proposed |
+| [ADR-013](./adr-013-java-backend-baseline.md) | Java and Spring Boot backend baseline | Proposed |
 
 ## Process
 
