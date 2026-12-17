@@ -16,6 +16,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-008](./adr-008-modular-monolith-by-default.md) | Modular monolith by default | Proposed |
 | [ADR-009](./adr-009-problem-details-for-error-responses.md) | Problem details for error responses | Proposed |
 | [ADR-010](./adr-010-controlled-releases-and-hotfixes.md) | Controlled production releases and isolated hotfixes | Accepted; amends [ADR-007](./adr-007-main-only-git-workflow.md) release rules |
+| [ADR-011](./adr-011-security-baseline.md) | Risk-based security baseline | Proposed |
 
 ## Process
 

@@ -19,7 +19,7 @@ A change is done when all of the following hold.
 | --- | --- |
 | API change | OpenAPI and API docs updated; backward compatibility considered |
 | Schema change | Alembic migration included and reviewed; rollback noted |
-| Auth, input handling, or secrets | Security review of the diff |
+| Auth, authorization, sensitive data, input handling, secrets, infrastructure permissions, integrations, dependencies, or agent/tool permissions | Security review of the diff; use the [draft security review checklist](../security/security-review.md) for applicable controls |
 | UI change | Screenshot or recording in the PR; keyboard and accessible-name check |
 | New dependency | Reason stated and approved |
 | Architectural decision | ADR added |

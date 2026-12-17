@@ -43,6 +43,8 @@ alembic upgrade head
 - Before risky changes, verify the database backup or point-in-time recovery capability, a restoration rehearsal, and agreed RTO/RPO targets. Restoring an old snapshot can discard appointments, orders, or other new production transactions: authorize data restoration separately from an application rollback. See [release recovery controls](../ci-cd/release-pipeline.md#data-and-migration-safety).
 - Never edit a migration that has been merged; add a new one.
 
+See the draft [database access guidance](../security/secrets-and-infrastructure.md#database-and-data-access) for separation of bootstrap, migration and runtime identities.
+
 ## Local development
 
 `compose.yaml` runs PostgreSQL. `make dev` applies migrations before starting the app.

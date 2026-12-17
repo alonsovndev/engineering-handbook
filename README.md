@@ -28,7 +28,7 @@ docs/
 ├── git/
 ├── ci-cd/
 ├── cloud/
-├── security/         # planned
+├── security/
 ├── observability/    # planned
 ├── ai-development/
 ├── ecosystem/
