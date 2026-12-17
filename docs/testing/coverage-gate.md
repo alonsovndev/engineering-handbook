@@ -1,6 +1,6 @@
 # Coverage gate
 
-Line coverage of at least **80%** is enforced by `make ci` and by the CI workflow, which run the full suite. A run below the threshold fails. `make test` runs only the fast suites and does not enforce the gate. See [ADR-004](../adr/adr-004-enforced-coverage-gate.md).
+Line coverage of at least **80%** is enforced by `make ci` and by the CI workflow, which run the full suite. A run below the threshold fails. Individual test commands may run subsets; Java and frontend templates also enforce coverage in their test targets. Document the exact gates. See [ADR-004](../adr/adr-004-enforced-coverage-gate.md).
 
 ## Targets
 
@@ -20,6 +20,10 @@ pytest --cov=src/app --cov-report=term-missing --cov-report=xml --cov-fail-under
 ```
 
 Set `fail_under = 80` in the coverage configuration in `pyproject.toml` so every invocation enforces it.
+
+## Java
+
+Bind JaCoCo report and check to Maven verification with an overall line threshold of 80%. See [Java testing](./java-testing.md).
 
 ## Frontend
 

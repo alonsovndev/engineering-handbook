@@ -6,5 +6,6 @@ Tests verify behavior that callers rely on, through stable seams, using the chea
 | --- | --- |
 | [Strategy](./strategy.md) | Test types, quality rules, mocks |
 | [Backend testing](./backend-testing.md) | pytest layout, markers, fixtures, architecture tests |
+| [Java testing](./java-testing.md) | JUnit, ArchUnit, JaCoCo and PostgreSQL |
 | [Frontend testing](./frontend-testing.md) | Vitest, Testing Library, MSW, Playwright |
 | [Coverage gate](./coverage-gate.md) | The 80% enforced threshold |

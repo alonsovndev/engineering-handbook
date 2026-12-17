@@ -25,7 +25,7 @@ PostgreSQL is the primary database. SQLite is acceptable for CLI, local, or ligh
 
 ## Migrations
 
-Alembic owns the schema. See [ADR-003](../adr/adr-003-alembic-for-migrations.md).
+For Python, Alembic owns the schema. For Java, see [Flyway and Java persistence](./java-persistence.md). See [ADR-003](../adr/adr-003-alembic-for-migrations.md).
 
 ```bash
 alembic revision --autogenerate -m "add project status"
