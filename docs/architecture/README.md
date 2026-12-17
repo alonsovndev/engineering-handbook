@@ -10,3 +10,5 @@
 | [Monolith or services](./monolith-or-services.md) | Modular monolith by default, and the reasons to split |
 | [Documenting architecture](./documenting-architecture.md) | C4 levels drawn in Mermaid, diagram rules, and where diagrams live |
 | [Deployment profiles](./deployment-profiles.md) | static, lean, enterprise |
+
+For remote boundaries and asynchronous workflows, see [distributed systems](../distributed-systems/README.md).

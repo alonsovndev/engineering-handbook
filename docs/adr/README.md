@@ -20,6 +20,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-012](./adr-012-observability-and-reliability.md) | Sentry-first observability; Datadog for complex systems | Accepted |
 | [ADR-013](./adr-013-java-backend-baseline.md) | Java and Spring Boot backend baseline | Accepted |
 | [ADR-014](./adr-014-data-engineering-baseline.md) | Contract-driven data engineering baseline | Proposed |
+| [ADR-015](./adr-015-distributed-systems-baseline.md) | Recoverable distributed communication | Proposed |
 
 ## Process
 

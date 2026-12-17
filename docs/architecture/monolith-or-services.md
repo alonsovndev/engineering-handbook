@@ -71,3 +71,5 @@ Choosing to split, or to adopt Kubernetes, is a decision. Record it in the proje
 - [Feature-first organization](./feature-first.md): the boundaries inside the monolith.
 - [Design principles](./design-principles.md): why simpler comes first.
 - [Deployment profiles](./deployment-profiles.md): the infrastructure each option runs on.
+
+- [Service boundaries and communication](../distributed-systems/service-boundaries.md): data ownership and communication choices after extraction.

@@ -32,3 +32,5 @@ Use the established [release and rollback controls](../ci-cd/release-pipeline.md
 ## Trade-offs
 
 Single-host or lean architectures may be appropriate for low-risk workloads with explicitly accepted downtime and data-loss exposure. Add redundancy, multi-zone deployment or managed recovery only where objectives justify operational complexity and cost.
+
+For messaging and remote-service failure patterns, see [distributed resilience](../distributed-systems/distributed-resilience.md).
