@@ -17,7 +17,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 ## How to use this handbook
 
 - Exploring ideas: use the practices and their reasoning as a starting point, then adapt them to your project's needs and constraints.
-- Starting a project that adopts these standards: read the guidance for your stack, then use the matching template when available.
+- Starting a project that adopts these standards: read the guidance for your stack, then use the matching template when available. Find one in the [repository catalog](./ecosystem/repositories.md).
 - Making a change in a project that adopts these standards: follow the standards for the area you touch. If a standard needs to change, propose it through an [ADR](./adr/README.md) so the reasoning is recorded.
 - Briefing an AI agent: link the relevant page from the repository's AGENTS.md. See [AGENTS.md conventions](./ai-development/agents-md-conventions.md).
 
@@ -35,6 +35,7 @@ Within this approach, application architecture, testing, documentation, AI tooli
 | [Cloud](./cloud/README.md) | AWS and Cloudflare | Planned |
 | [Security](./security/README.md) | Baseline security practices | Planned |
 | [Observability](./observability/README.md) | Sentry, OpenTelemetry | Planned |
+| [Engineering ecosystem](./ecosystem/README.md) | Public projects, templates, libraries, infrastructure and author profile | Catalog |
 | [Decisions](./adr/README.md) | Architecture decision records | Active |
 
 ## Writing rules

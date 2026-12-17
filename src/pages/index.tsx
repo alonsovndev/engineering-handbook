@@ -128,6 +128,90 @@ function DeploymentProfiles(): ReactNode {
   );
 }
 
+function EngineeringEcosystem(): ReactNode {
+  const projects = [
+    {
+      name: "Code Agent Harness",
+      description: "Keep engineering workflows consistent across AI coding assistants.",
+      topics: "AI-assisted development · Developer tooling",
+      to: "/docs/ai-development/ai-assisted-development/",
+    },
+    {
+      name: "Project foundations",
+      description: "Explore reusable application templates, CI/CD workflows and infrastructure modules.",
+      topics: "Templates · Automation · Infrastructure",
+      to: "/docs/ecosystem/repositories/",
+    },
+    {
+      name: "Open Projects Hub",
+      description: "Explore an open-source application and its architecture and delivery trade-offs.",
+      topics: "SaaS · Architecture · AI integration",
+      to: "/docs/ecosystem/repositories/#reference-applications",
+    },
+  ];
+
+  return (
+    <section
+      className={`container ${styles.ecosystem}`}
+      aria-labelledby="ecosystem-title"
+    >
+      <div className={styles.sectionHeading}>
+        <div>
+          <p className={styles.eyebrow}>From principles to practice</p>
+          <Heading as="h2" id="ecosystem-title">
+            Explore the engineering ecosystem.
+          </Heading>
+        </div>
+        <Link className={styles.textLink} to="/docs/ecosystem/">
+          View the ecosystem <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <div className={styles.profileGrid}>
+        {projects.map((project) => (
+          <Link key={project.name} className={styles.profile} to={project.to}>
+            <div className={styles.profileTitle}>
+              <Heading as="h3">{project.name}</Heading>
+              <span aria-hidden="true">↗</span>
+            </div>
+            <p className={styles.profileApplications}>{project.description}</p>
+            <p className={styles.profileTools}>{project.topics}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AboutAuthor(): ReactNode {
+  return (
+    <section className={styles.profiles} aria-labelledby="author-title">
+      <div className="container">
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>Behind the handbook</p>
+            <Heading as="h2" id="author-title">
+              Meet Alonso Villanueva.
+            </Heading>
+          </div>
+        </div>
+        <p className={styles.introduction}>
+          Senior Software Engineer and Team Lead, working across software
+          architecture, backend and platform engineering, cloud data and
+          AI-assisted development.
+        </p>
+        <div className={styles.actions}>
+          <Link className={styles.secondaryAction} to="/docs/ecosystem/about/">
+            About the author <span aria-hidden="true">→</span>
+          </Link>
+          <Link className={styles.secondaryAction} href="https://alonsovndev.com">
+            Portfolio <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contribute(): ReactNode {
   return (
     <section
@@ -158,12 +242,14 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Your engineering field guide"
-      description="A personal engineering reference built on practical experience and lessons learned, with practices and decisions others can learn from and adapt."
+      description="Practical software engineering, architecture, AI-assisted development and open-source projects by Alonso Villanueva."
     >
       <main className={styles.home}>
         <HomepageHeader />
         <HomepageFeatures />
         <DeploymentProfiles />
+        <EngineeringEcosystem />
+        <AboutAuthor />
         <Contribute />
       </main>
     </Layout>
