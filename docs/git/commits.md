@@ -65,6 +65,39 @@ Use focused commits while developing and responding to review. A PR might contai
 
 At merge, the PR becomes one commit on `main`. Its subject describes the complete change, such as `feat(export): add CSV export`, and comes from the [PR title](./pull-requests.md#title). Preserve breaking-change details and relevant issue references in the final squash message. Intermediate commits remain visible in the PR; their individual ancestry is not preserved on `main`.
 
+## Choosing a merge method
+
+Consider a working branch with three related commits: implementation, tests, and review fixes.
+
+```mermaid
+flowchart TB
+  subgraph squash["Squash (standard)"]
+    direction LR
+    S0[main] --> S1[One new commit for the PR]
+  end
+  subgraph merge["Merge commit"]
+    direction LR
+    M0[main] --> M4[Merge commit]
+    M0 --> M1[Implementation] --> M2[Tests] --> M3[Review fixes] --> M4
+  end
+  subgraph rebase["Rebase and merge"]
+    direction LR
+    R0[main] --> R1[Implementation] --> R2[Tests] --> R3[Review fixes]
+  end
+```
+
+| Method | Result on main | Trade-off |
+| --- | --- | --- |
+| Squash | One new commit for the entire PR | Intermediate commits are not separately reachable from main |
+| Merge commit | Original commits plus a merge commit | Preserves ancestry, including intermediate commits |
+| Rebase and merge | Each commit replayed with a new SHA | Linear history, but more than one commit per PR |
+
+Use squash for normal PRs, including AI-assisted work: implementation, tests and review corrections belong to the same accepted change. Keep PRs small and independently verifiable so results remain useful for bisect, revert, and cherry-pick. A revert changes source code, not an already deployed artifact or database state; follow the [release recovery controls](../ci-cd/release-pipeline.md#rollback-and-recovery).
+
+A squash creates a new commit, not a merge of the original branch ancestry. Do not reuse a merged working branch: start a new branch from updated main. Before manually deleting a branch, check the merged PR and confirm that any subsequent work is preserved; ancestry checks alone are insufficient after a squash. A merge of main into an open working branch remains valid and does not change the squash-only integration rule.
+
+Merge commits may be appropriate for an external repository that follows a different contribution model or where preserving a long-lived branch's ancestry is required. Rebase-and-merge may suit repositories that preserve meaningful individual commits in a linear history. Neither is an alternative for ordinary PRs in repositories adopting this handbook. Exceptions that change the standard require a documented decision; the [isolated production hotfix](./hotfixes.md) is a release-origin exception, not a general merge-method exception.
+
 ## Enforcement
 
 Configure the format check locally with a `commit-msg` hook and in CI on pull request titles. The hook checks only the subject line and lets Git-generated `Merge ...` and `Revert ...` messages through. With squash merging, also check the final commit message against the [PR conventions](./pull-requests.md#title).
