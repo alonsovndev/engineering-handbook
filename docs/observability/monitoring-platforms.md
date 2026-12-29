@@ -4,16 +4,24 @@ sidebar_position: 2
 
 # Monitoring platform selection
 
-Prefer Sentry for personal, freelance, mobile and small-to-medium SaaS applications. Select Datadog when the operational complexity or enterprise requirements justify a unified observability platform. Evaluate the actual plan, available integrations, retention, data residency, access controls and expected ingestion cost before enabling a service.
+Start with Sentry for application monitoring in personal, freelance, mobile and small-to-medium SaaS applications. Complement it with Prometheus and Grafana as self-hosted infrastructure needs grow. Reserve Datadog for complex distributed or enterprise workloads where a unified observability platform is justified. This staged approach is recorded in [ADR-020](../adr/adr-020-staged-observability-adoption.md). Evaluate the actual plan, available integrations, retention, data residency, access controls and expected ingestion cost before enabling a service.
 
 ## Decision guide
+
+| Adoption tier | Trigger | Tooling |
+| --- | --- | --- |
+| Application-first | Unexpected application errors, release regressions or performance issues need diagnosis | Sentry, structured logs, health checks and existing platform metrics |
+| Growing self-hosted infrastructure | Native metrics no longer provide sufficient historical visibility, capacity planning or actionable host/service alerts | Keep Sentry; add Prometheus and Grafana |
+| Integrated enterprise observability | Cross-service and infrastructure diagnosis, shared operational ownership or contractual requirements justify the total cost | Datadog capabilities selected to meet the documented need |
+
+These are options, not mandatory sequential migrations. A managed workload can keep using native infrastructure metrics; a complex workload can select Datadog directly.
 
 | Capability or need | Sentry-first | Datadog |
 | --- | --- | --- |
 | Application errors and stack traces | Default | Available through relevant products |
 | Application performance and release regressions | Default when needed | APM and related products |
 | Distributed service dependencies | Use tracing if sufficient | Prefer for complex multi-service systems |
-| Infrastructure, containers and Kubernetes | Use platform-native metrics where sufficient | Prefer for integrated infrastructure monitoring |
+| Infrastructure, containers and Kubernetes | Use platform-native metrics where sufficient; add Prometheus and Grafana for growing self-hosted workloads | Prefer for integrated infrastructure monitoring when justified |
 | Centralized logs, metrics and enterprise operations | Add only what the workload requires | Prefer when integrated operations justify cost |
 
 Complexity is not measured by traffic alone. Consider multiple teams, services, clusters, asynchronous dependencies, on-call coverage and cross-service incident diagnosis. A small workload with a contractual monitoring requirement may also justify Datadog. Record the selection and rationale in the project's architecture documentation; review migration and cost implications before switching.
@@ -30,6 +38,16 @@ Complexity is not measured by traffic alone. Consider multiple teams, services, 
 
 The [Open Projects Hub Sentry implementation](https://github.com/alonsovndev/open-projects-hub-api/blob/main/src/app/shared/infrastructure/observability/sentry.py) demonstrates environment/release configuration, URL/header scrubbing and health-trace filtering. Its exact settings are not universal defaults.
 
+## Prometheus and Grafana for growing infrastructure
+
+- Prometheus owns infrastructure and operational metrics; use appropriate host, container and service exporters or existing metrics endpoints. Start with availability, CPU, memory, disk capacity, restart counts and workload-specific signals such as queue age. Grafana queries the metrics source for shared dashboards and actionable alerts; Sentry remains responsible for application error reporting and selected traces.
+- Keep scrape targets, exporters, metrics endpoints and dashboards on restricted networks with appropriate authentication and least-privilege access. Do not expose them publicly by default or give exporters unnecessary privileges. Use bounded metric labels; never include credentials, patient information, raw request data or personal identifiers.
+- Size collection intervals, retention, storage and resources by workload and budget. Persist the required data and version dashboard and alert definitions where practical; document backup/restore, upgrades and ownership.
+- Choose one alert routing path per condition (for example, Grafana alerting or Prometheus rules with Alertmanager) and avoid duplicate alerts with Sentry. Keep an independent availability check or heartbeat outside the monitored host when detecting host/network outages matters.
+- Verify a safe test metric, dashboard, missing-target condition and alert delivery; validate recovery after host restart. Track monitoring overhead and availability. Add the stack only when someone can operate it and the benefits justify its maintenance cost.
+
+See [self-hosting](../cloud/self-hosting.md) for infrastructure boundaries and [service objectives](./service-objectives.md) for alert design. This is not a replacement for logs, health checks, recovery or incident management.
+
 ## Datadog for complex systems
 
 - Establish service, environment and version tags consistently across application and infrastructure telemetry. Use bounded tag cardinality and a shared service ownership catalog.
@@ -43,10 +61,12 @@ The [Open Projects Hub Sentry implementation](https://github.com/alonsovndev/ope
 
 Use [OpenTelemetry](https://opentelemetry.io/docs/) when vendor-neutral instrumentation, a collector or distributed-context propagation provides a concrete benefit. Confirm supported exporters, signal coverage and SDK compatibility with the selected backend. Keep a single owner for instrumentation and export of each signal; do not run overlapping automatic instrumentation without verifying behavior.
 
-Sentry and Datadog may coexist only for a documented reason with clear signal ownership, incident routing and budget controls. For example, an existing Sentry application-error workflow may remain while Datadog owns infrastructure monitoring. Avoid duplicate error capture, trace instrumentation, billing and paging.
+Overlapping monitoring platforms may coexist only for a documented reason with clear signal ownership, incident routing and budget controls. The complementary Sentry and Prometheus/Grafana setup should separate application error/trace reporting from infrastructure metrics rather than collect the same signals twice. For example, an existing Sentry application-error workflow may remain while Datadog owns infrastructure monitoring. Avoid duplicate error capture, trace instrumentation, billing and paging.
 
 ## Documentation
 
 - [Sentry documentation](https://docs.sentry.io/)
+- [Prometheus documentation](https://prometheus.io/docs/)
+- [Grafana documentation](https://grafana.com/docs/grafana/latest/)
 - [Datadog documentation](https://docs.datadoghq.com/)
 - [OpenTelemetry documentation](https://opentelemetry.io/docs/)

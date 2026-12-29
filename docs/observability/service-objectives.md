@@ -29,7 +29,7 @@ Burn rate is the observed bad-event fraction divided by the allowed fraction. A 
 - Monitor missing data and alert-delivery failures. Test notifications and escalation with a controlled event.
 - Review noisy alerts and budget consumption regularly; adjust release risk or reliability work when the budget is exhausted.
 
-Configure alerts in the chosen monitoring platform where supported and document any complementary platform-native alarms. Do not duplicate notifications across Sentry and Datadog by default.
+Configure alerts in the chosen monitoring platform where supported and document any complementary platform-native alarms. Do not duplicate notifications across monitoring platforms by default.
 
 ## Operational objectives
 
