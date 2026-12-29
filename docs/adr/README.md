@@ -17,7 +17,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-009](./adr-009-problem-details-for-error-responses.md) | Problem details for error responses | Accepted |
 | [ADR-010](./adr-010-controlled-releases-and-hotfixes.md) | Controlled production releases and isolated hotfixes | Accepted; amends [ADR-007](./adr-007-main-only-git-workflow.md) release rules |
 | [ADR-011](./adr-011-security-baseline.md) | Risk-based security baseline | Accepted |
-| [ADR-012](./adr-012-observability-and-reliability.md) | Sentry-first observability; Datadog for complex systems | Accepted |
+| [ADR-012](./adr-012-observability-and-reliability.md) | Sentry-first observability; Datadog for complex systems | Accepted; extended by [ADR-020](./adr-020-staged-observability-adoption.md) |
 | [ADR-013](./adr-013-java-backend-baseline.md) | Java and Spring Boot backend baseline | Accepted |
 | [ADR-014](./adr-014-data-engineering-baseline.md) | Contract-driven data engineering baseline | Accepted |
 | [ADR-015](./adr-015-distributed-systems-baseline.md) | Recoverable distributed communication | Accepted |
@@ -25,6 +25,7 @@ An Architecture Decision Record (ADR) captures a significant decision, the conte
 | [ADR-017](./adr-017-mobile-engineering-baseline.md) | React Native and Expo mobile baseline | Accepted |
 | [ADR-018](./adr-018-cloud-platform-baseline.md) | Evidence-driven cloud and platform engineering | Accepted |
 | [ADR-019](./adr-019-technical-leadership-baseline.md) | Outcome-oriented technical leadership | Accepted |
+| [ADR-020](./adr-020-staged-observability-adoption.md) | Staged observability adoption | Accepted; amends [ADR-012](./adr-012-observability-and-reliability.md) |
 
 ## Process
 

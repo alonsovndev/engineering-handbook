@@ -21,7 +21,7 @@ This is a logical design. A personal server may run Linux directly or in a VM/WS
 - Keep trusted application data separate from disposable CI or agent workspaces. Do not grant arbitrary jobs privileged containers, host mounts, Docker socket access, broad credentials or unrestricted access to the private network.
 - Run untrusted contributions on isolated disposable runners with minimal tokens and no production secrets. A container alone is not a sufficient sandbox for hostile code; choose a stronger boundary when required.
 - Bound CPU, memory, disk, execution time and network access; audit actions and separate approval/publishing from implementation where appropriate.
-- Monitor host availability, disk and backup age. Test restore on independent storage and restart after power or OS updates.
+- Monitor host availability, disk and backup age. Test restore on independent storage and restart after power or OS updates. Follow the [staged observability guidance](../observability/monitoring-platforms.md#prometheus-and-grafana-for-growing-infrastructure) when native metrics cease to be sufficient; use independent availability monitoring for host-level outages.
 
 ## Platform engineering
 
